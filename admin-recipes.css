@@ -1,0 +1,390 @@
+.admin-main {
+  width: min(1180px, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 42px 0 64px;
+}
+
+.admin-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.admin-heading h1 {
+  color: var(--olive);
+  font-size: clamp(2.5rem, 5vw, 3.6rem);
+  line-height: 1;
+  margin: 3px 0 8px;
+}
+
+.admin-subtitle {
+  color: var(--muted);
+}
+
+.add-btn {
+  white-space: nowrap;
+}
+
+/* Statistics cards */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  background: var(--white);
+  border: 2px solid var(--olive);
+  box-shadow: 5px 5px 0 var(--olive);
+}
+
+.stat-card.stat-salmon {
+  background: var(--salmon);
+}
+
+.stat-card.stat-sage {
+  background: var(--sage);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 48px;
+  background: var(--cream);
+  border: 2px solid var(--olive);
+  color: var(--olive);
+  font-size: 1.5rem;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.stat-number {
+  color: var(--olive);
+  font: 2rem/1 var(--font-title);
+  letter-spacing: 1px;
+}
+
+/* Recipes table */
+
+.recipes-panel {
+  background: var(--cream);
+  border: 2px solid var(--olive);
+  box-shadow: 8px 8px 0 var(--olive);
+}
+
+.panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  padding: 24px;
+  border-bottom: 2px solid var(--olive);
+}
+
+.panel-top h2 {
+  color: var(--olive);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.table-note {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.recipe-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.recipe-table th {
+  padding: 14px 16px;
+  background: var(--sage);
+  color: var(--olive);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+.recipe-table td {
+  padding: 15px 16px;
+  border-bottom: 1px solid #d9d8c8;
+  font-size: 0.84rem;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.recipe-table tbody tr:hover {
+  background: #f2eedb;
+}
+
+.recipe-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-right: 9px;
+  background: var(--salmon);
+  border: 1px solid var(--olive);
+  font-size: 1rem;
+  vertical-align: middle;
+}
+
+/* Difficulty and status labels */
+
+.difficulty,
+.status {
+  display: inline-block;
+  padding: 4px 9px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid var(--olive);
+}
+
+.difficulty.easy {
+  background: var(--sage);
+  color: var(--olive);
+}
+
+.difficulty.medium {
+  background: #ffe0b8;
+  color: #74420e;
+}
+
+.status.published {
+  background: #e4edcf;
+  color: #34451d;
+}
+
+.status.draft {
+  background: #f8dfd8;
+  color: #8a3b2d;
+}
+
+/* Action links */
+
+.actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.action-link {
+  font: 600 0.82rem var(--font-body);
+  text-decoration: underline;
+}
+
+.action-link.edit {
+  color: var(--olive);
+}
+
+.action-link.delete {
+  color: var(--danger);
+}
+
+.panel-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 20px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  background: #f4f0dc;
+}
+
+.panel-footer strong {
+  color: var(--olive);
+}
+
+/* Mobile layout */
+
+@media (max-width: 760px) {
+
+  .admin-main {
+    width: calc(100% - 28px);
+    padding-top: 28px;
+  }
+
+  .admin-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 14px 18px;
+  }
+
+  .panel-top {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 18px;
+  }
+
+  .panel-footer {
+    flex-direction: column;
+  }
+
+}
+:root {
+  --cream: #faf7e6;
+  --olive: #4a5232;
+  --salmon: #ffb8a0;
+  --orange: #e8742a;
+  --sage: #d4ddb4;
+  --white: #ffffff;
+  --text: #2b2b22;
+  --muted: #6d6d5c;
+  --border: #4a5232;
+  --danger: #b3261e;
+
+  --font-title: 'Bebas Neue', sans-serif;
+  --font-hand: 'Caveat', cursive;
+  --font-body: 'Poppins', sans-serif;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+.navbar {
+  background-color: var(--olive);
+}
+
+.logo,
+.nav-links a {
+  color: var(--white);
+}
+
+.admin-main {
+  background-color: var(--cream);
+}
+
+.admin-heading h1,
+.panel-top h2 {
+  color: var(--olive);
+}
+
+.btn {
+  background-color: var(--orange);
+  color: var(--white);
+}
+
+.stat-card {
+  background-color: var(--white);
+}
+
+.stat-card.stat-salmon {
+  background-color: var(--salmon);
+}
+
+.stat-card.stat-sage {
+  background-color: var(--sage);
+}
+
+.recipes-panel {
+  background-color: var(--white);
+}
+
+.recipe-table th {
+  background-color: var(--sage);
+  color: var(--olive);
+}
+
+.recipe-table td {
+  color: var(--text);
+}
+
+.footer {
+  background-color: var(--olive);
+  color: var(--white);
+}
+/* Admin navbar */
+
+.admin-navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 32px;
+  border-bottom: 3px solid var(--orange);
+}
+
+.admin-navbar .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 1.9rem/1 var(--font-title);
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+.admin-badge {
+  padding: 3px 9px;
+  background: var(--orange);
+  color: var(--white);
+  font: 600 0.7rem var(--font-body);
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.admin-navbar .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.admin-navbar .nav-links a {
+  display: block;
+  padding: 8px 14px;
+  font: 500 0.88rem var(--font-body);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.admin-navbar .nav-links a:hover,
+.admin-navbar .nav-links a.active {
+  border-bottom-color: var(--salmon);
+  color: var(--salmon);
+}
+
+.admin-navbar .nav-links li:last-child a {
+  border: 1px solid var(--salmon);
+}
+
+@media (max-width: 760px) {
+  .admin-navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px;
+  }
+}

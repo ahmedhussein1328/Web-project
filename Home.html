@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recipe Book | Home</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="header">
+
+        <nav class="navbar container">
+
+            <a href="index.html" class="logo">
+                🍳 Recipe<span>Book</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="recipes.html">Recipes</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <a href="login.html" class="btn btn-outline">Login</a>
+                <a href="signup.html" class="btn btn-primary">Sign Up</a>
+            </div>
+
+            <button class="menu-toggle" aria-label="Toggle navigation"
+                    aria-expanded="false" aria-controls="nav-links">
+                ☰
+            </button>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <main>
+
+        <section class="hero container">
+
+            <div class="hero-content">
+
+                <p class="subtitle">GOOD FOOD, GOOD MOOD</p>
+
+                <h1>
+                    Discover Your
+                    <span>Favorite</span>
+                    Recipes
+                </h1>
+
+                <p class="description">
+                    Find delicious recipes, explore new flavors,
+                    and make every meal special.
+
+                    Your next favorite dish is just one click away!
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="recipes.html" class="btn btn-primary">
+                        Explore Recipes →
+                    </a>
+
+                    <a href="signup.html" class="btn btn-secondary">
+                        Join Us
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=85"
+                    alt="Healthy delicious food"
+                >
+
+                <div class="image-label">
+                    ❤️ Made with Love
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CATEGORIES ================= -->
+
+        <section class="categories">
+
+            <div class="container">
+
+                <div class="section-title">
+
+                    <p class="subtitle">EXPLORE OUR MENU</p>
+
+                    <h2>What Are You Craving?</h2>
+
+                    <p>
+                        Choose your favorite category and discover
+                        something delicious.
+                    </p>
+
+                </div>
+
+
+                <div class="category-container">
+
+                    <a href="recipes.html?course=Appetizer"
+                       class="category-card appetizer">
+
+                        <span class="category-icon">🥗</span>
+
+                        <h3>Appetizers</h3>
+
+                        <p>Start your meal perfectly</p>
+
+                    </a>
+
+
+                    <a href="recipes.html?course=Main%20Course"
+                       class="category-card main-course">
+
+                        <span class="category-icon">🍝</span>
+
+                        <h3>Main Courses</h3>
+
+                        <p>Delicious meals for everyone</p>
+
+                    </a>
+
+
+                    <a href="recipes.html?course=Dessert"
+                       class="category-card dessert">
+
+                        <span class="category-icon">🍰</span>
+
+                        <h3>Desserts</h3>
+
+                        <p>Sweet moments and happiness</p>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CALL TO ACTION ================= -->
+
+        <section class="cta container">
+
+            <div class="cta-content">
+
+                <h2>Ready to Start Cooking?</h2>
+
+                <p>
+                    Join our community and save your favorite recipes.
+                    Discover new dishes and enjoy cooking every day!
+                </p>
+
+                <a href="signup.html" class="btn btn-light">
+                    Create Account →
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="container footer-container">
+
+            <div class="footer-about">
+
+                <a href="index.html" class="logo">
+                    🍳 Recipe<span>Book</span>
+                </a>
+
+                <p>
+                    Discover delicious recipes and bring
+                    happiness to your kitchen.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="recipes.html">Recipes</a>
+                <a href="favorites.html">Favorites</a>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Account</h3>
+
+                <a href="login.html">Login</a>
+                <a href="signup.html">Sign Up</a>
+
+            </div>
+
+
+            <div class="footer-message">
+
+                <h3>Cook Something Wonderful!</h3>
+
+                <p>Made with ❤️ for food lovers.</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            <p>
+                © 2026 Recipe Book. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Mobile Navigation -->
+    <script>
+        const menuButton = document.querySelector(".menu-toggle");
+        const navLinks = document.querySelector(".nav-links");
+
+        menuButton.addEventListener("click", function () {
+            const isOpen =
+                menuButton.getAttribute("aria-expanded") === "true";
+
+            menuButton.setAttribute("aria-expanded", String(!isOpen));
+            navLinks.classList.toggle("show");
+        });
+    </script>
+
+</body>
+</html>

@@ -25,6 +25,7 @@
         </nav>
     </header>
 
+
     <main class="recipe-details">
 
         <h1>Recipe Details</h1>
@@ -32,177 +33,22 @@
             Discover the ingredients and instructions for your favorite recipes.
         </p>
 
-        <!-- Pasta Recipe -->
-        <section class="recipe-section" id="pasta">
-            <h2>Creamy Pasta</h2>
+        <div id="recipe-container"></div>
 
-            <img src="images/pasta.jpg" alt="Creamy Pasta">
-
-            <p class="recipe-description">
-                A delicious creamy pasta made with fresh ingredients
-                and a rich, smooth sauce.
-            </p>
-
-            <div class="recipe-time">
-                <span>Preparation Time: 10 minutes</span>
-                <span>Cooking Time: 20 minutes</span>
-                <span>Total Time: 30 minutes</span>
-            </div>
-
-            <h3>Ingredients</h3>
-            <ul class="ingredients">
-                <li>200g pasta</li>
-                <li>1 cup cooking cream</li>
-                <li>2 cloves garlic</li>
-                <li>2 tablespoons butter</li>
-                <li>Salt and black pepper</li>
-                <li>Grated cheese</li>
-            </ul>
-
-            <h3>Instructions</h3>
-            <ol class="instructions">
-                <li>Boil the pasta in salted water until cooked.</li>
-                <li>Melt butter in a pan and add minced garlic.</li>
-                <li>Add cooking cream and stir well.</li>
-                <li>Add salt, pepper, and grated cheese.</li>
-                <li>Add the cooked pasta and mix everything together.</li>
-                <li>Serve hot and enjoy!</li>
-            </ol>
-
-            <a href="favorites.html" class="btn">Back to Favorites</a>
-        </section>
-
-
-        <!-- Chicken Recipe -->
-        <section class="recipe-section" id="chicken">
-            <h2>Grilled Chicken</h2>
-
-            <img src="images/chicken.jpg" alt="Grilled Chicken">
-
-            <p class="recipe-description">
-                Juicy grilled chicken seasoned with delicious spices
-                and served with fresh vegetables.
-            </p>
-
-            <div class="recipe-time">
-                <span>Preparation Time: 15 minutes</span>
-                <span>Cooking Time: 25 minutes</span>
-                <span>Total Time: 40 minutes</span>
-            </div>
-
-            <h3>Ingredients</h3>
-            <ul class="ingredients">
-                <li>2 chicken breasts</li>
-                <li>2 tablespoons olive oil</li>
-                <li>2 cloves garlic</li>
-                <li>1 teaspoon paprika</li>
-                <li>Salt and black pepper</li>
-                <li>Half a lemon</li>
-            </ul>
-
-            <h3>Instructions</h3>
-            <ol class="instructions">
-                <li>Mix olive oil, garlic, paprika, salt, and pepper.</li>
-                <li>Add lemon juice to the mixture.</li>
-                <li>Coat the chicken with the seasoning.</li>
-                <li>Leave the chicken to marinate for 15 minutes.</li>
-                <li>Grill the chicken until fully cooked.</li>
-                <li>Serve with your favorite vegetables.</li>
-            </ol>
-
-            <a href="favorites.html" class="btn">Back to Favorites</a>
-        </section>
-
-
-        <!-- Pancakes Recipe -->
-        <section class="recipe-section" id="pancakes">
-            <h2>Fluffy Pancakes</h2>
-
-            <img src="images/pancakes.jpg" alt="Fluffy Pancakes">
-
-            <p class="recipe-description">
-                Soft and fluffy pancakes perfect for breakfast,
-                served with honey or fresh fruits.
-            </p>
-
-            <div class="recipe-time">
-                <span>Preparation Time: 10 minutes</span>
-                <span>Cooking Time: 15 minutes</span>
-                <span>Total Time: 25 minutes</span>
-            </div>
-
-            <h3>Ingredients</h3>
-            <ul class="ingredients">
-                <li>1 cup flour</li>
-                <li>1 cup milk</li>
-                <li>1 egg</li>
-                <li>2 tablespoons sugar</li>
-                <li>1 teaspoon baking powder</li>
-                <li>1 tablespoon melted butter</li>
-                <li>Vanilla extract</li>
-            </ul>
-
-            <h3>Instructions</h3>
-            <ol class="instructions">
-                <li>Mix flour, sugar, and baking powder in a bowl.</li>
-                <li>Add milk, egg, melted butter, and vanilla.</li>
-                <li>Whisk until the mixture becomes smooth.</li>
-                <li>Heat a non-stick pan over medium heat.</li>
-                <li>Pour some batter into the pan.</li>
-                <li>Flip when bubbles appear and cook the other side.</li>
-                <li>Serve with honey or fresh fruits.</li>
-            </ol>
-
-            <a href="favorites.html" class="btn">Back to Favorites</a>
-        </section>
-
-
-        <!-- Salad Recipe -->
-        <section class="recipe-section" id="salad">
-            <h2>Fresh Vegetable Salad</h2>
-
-            <img src="images/salad.jpg" alt="Fresh Vegetable Salad">
-
-            <p class="recipe-description">
-                A healthy and refreshing salad made with fresh vegetables
-                and a light lemon dressing.
-            </p>
-
-            <div class="recipe-time">
-                <span>Preparation Time: 15 minutes</span>
-                <span>Cooking Time: 0 minutes</span>
-                <span>Total Time: 15 minutes</span>
-            </div>
-
-            <h3>Ingredients</h3>
-            <ul class="ingredients">
-                <li>2 tomatoes</li>
-                <li>1 cucumber</li>
-                <li>1 lettuce</li>
-                <li>1 carrot</li>
-                <li>2 tablespoons olive oil</li>
-                <li>1 tablespoon lemon juice</li>
-                <li>Salt and black pepper</li>
-            </ul>
-
-            <h3>Instructions</h3>
-            <ol class="instructions">
-                <li>Wash all the vegetables carefully.</li>
-                <li>Cut the tomatoes and cucumber into small pieces.</li>
-                <li>Chop the lettuce and grate the carrot.</li>
-                <li>Put all vegetables in a large bowl.</li>
-                <li>Add olive oil, lemon juice, salt, and pepper.</li>
-                <li>Mix well and serve fresh.</li>
-            </ol>
-
-            <a href="favorites.html" class="btn">Back to Favorites</a>
-        </section>
+        <p id="empty-message" hidden>
+            Recipe not found. Please choose a recipe from the recipes page.
+        </p>
 
     </main>
+
 
     <footer>
         <p>Recipe Finder - Enjoy Your Food!</p>
     </footer>
+
+   
+    <script src="js/storage.js" defer></script>
+    <script src="js/recipe-details.js" defer></script>
 
 </body>
 </html>

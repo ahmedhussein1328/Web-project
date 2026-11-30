@@ -1,4 +1,4 @@
-﻿```html
+﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,66 +25,25 @@
     <main class="favorites-page">
 
         <h1>My Favorite Recipes</h1>
+
         <p class="favorites-description">
             All your favorite recipes in one place!
         </p>
 
-        <div class="favorites-list">
+        <div class="favorites-list" id="favoritesList"></div>
 
-            <div class="favorite-card">
-                <img src="images/pasta.jpg" alt="Creamy Garlic Pasta">
+        <p id="emptyMessage">
+            You haven't added any favorite recipes yet.
+        </p>
 
-                <div class="favorite-info">
-                    <h2>Creamy Garlic Pasta</h2>
-                    <p>A creamy and delicious pasta recipe.</p>
-                    <a href="recipe-details.html#pasta" class="btn">
-                        View Recipe
-                    </a>
-                </div>
-            </div>
-
-            <div class="favorite-card">
-                <img src="images/chicken.jpg" alt="Grilled Chicken">
-
-                <div class="favorite-info">
-                    <h2>Grilled Chicken</h2>
-                    <p>Juicy chicken with tasty spices.</p>
-                    <a href="recipe-details.html#chicken" class="btn">
-                        View Recipe
-                    </a>
-                </div>
-            </div>
-
-            <div class="favorite-card">
-                <img src="images/pancakes.jpg" alt="Fluffy Pancakes">
-
-                <div class="favorite-info">
-                    <h2>Fluffy Pancakes</h2>
-                    <p>Soft pancakes for a lovely breakfast.</p>
-                    <a href="recipe-details.html#pancakes" class="btn">
-                        View Recipe
-                    </a>
-                </div>
-            </div>
-
-            <div class="favorite-card">
-                <img src="images/salad.jpg" alt="Fresh Garden Salad">
-
-                <div class="favorite-info">
-                    <h2>Fresh Garden Salad</h2>
-                    <p>A fresh and healthy mix of vegetables.</p>
-                    <a href="recipe-details.html#salad" class="btn">
-                        View Recipe
-                    </a>
-                </div>
-            </div>
-
-        </div>
     </main>
 
     <footer class="footer">
         <p>© 2026 Recipe Finder. All rights reserved.</p>
     </footer>
 
+   
+    <script src="js/storage.js" defer></script>
+    <script src="js/favorites.js" defer></script>
 </body>
 </html>

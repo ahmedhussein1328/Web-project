@@ -49,7 +49,7 @@
       <span class="stat-icon">▤</span>
       <div>
         <p class="stat-label">Total Recipes</p>
-        <p class="stat-number">12</p>
+        <p class="stat-number" id="statTotal">0</p>
       </div>
     </article>
 
@@ -57,7 +57,7 @@
       <span class="stat-icon">♡</span>
       <div>
         <p class="stat-label">Categories</p>
-        <p class="stat-number">5</p>
+        <p class="stat-number" id="statCategories">0</p>
       </div>
     </article>
 
@@ -65,7 +65,7 @@
       <span class="stat-icon">✓</span>
       <div>
         <p class="stat-label">Published</p>
-        <p class="stat-number">10</p>
+        <p class="stat-number" id="statPublished">0</p>
       </div>
     </article>
 
@@ -97,75 +97,14 @@
           </tr>
         </thead>
 
-        <tbody>
+        <tbody id="recipeBody"></tbody>
 
-          <tr>
-            <td><span class="recipe-mark">🥞</span>Fluffy Pancakes</td>
-            <td>Breakfast</td>
-            <td>American</td>
-            <td><span class="difficulty easy">Easy</span></td>
-            <td><span class="status published">Published</span></td>
-            <td class="actions">
-              <a class="action-link edit" href="add-recipe.html">Edit</a>
-              <a class="action-link delete" href="#">Delete</a>
-            </td>
-          </tr>
-
-          <tr>
-            <td><span class="recipe-mark">🍝</span>Creamy Pasta</td>
-            <td>Main Course</td>
-            <td>Italian</td>
-            <td><span class="difficulty medium">Medium</span></td>
-            <td><span class="status published">Published</span></td>
-            <td class="actions">
-              <a class="action-link edit" href="add-recipe.html">Edit</a>
-              <a class="action-link delete" href="#">Delete</a>
-            </td>
-          </tr>
-
-          <tr>
-            <td><span class="recipe-mark">🍰</span>Chocolate Cake</td>
-            <td>Dessert</td>
-            <td>American</td>
-            <td><span class="difficulty medium">Medium</span></td>
-            <td><span class="status published">Published</span></td>
-            <td class="actions">
-              <a class="action-link edit" href="add-recipe.html">Edit</a>
-              <a class="action-link delete" href="#">Delete</a>
-            </td>
-          </tr>
-
-          <tr>
-            <td><span class="recipe-mark">🍚</span>Egyptian Koshari</td>
-            <td>Main Course</td>
-            <td>Egyptian</td>
-            <td><span class="difficulty medium">Medium</span></td>
-            <td><span class="status published">Published</span></td>
-            <td class="actions">
-              <a class="action-link edit" href="add-recipe.html">Edit</a>
-              <a class="action-link delete" href="#">Delete</a>
-            </td>
-          </tr>
-
-          <tr>
-            <td><span class="recipe-mark">🥭</span>Mango Smoothie</td>
-            <td>Drink</td>
-            <td>Other</td>
-            <td><span class="difficulty easy">Easy</span></td>
-            <td><span class="status draft">Draft</span></td>
-            <td class="actions">
-              <a class="action-link edit" href="add-recipe.html">Edit</a>
-              <a class="action-link delete" href="#">Delete</a>
-            </td>
-          </tr>
-
-        </tbody>
       </table>
 
     </div>
 
     <div class="panel-footer">
-      <span>Showing <strong>5</strong> sample recipes</span>
+      <span>Showing <strong id="shownCount">0</strong> recipes</span>
       <span>Recipe Finder Admin</span>
     </div>
 
@@ -177,5 +116,6 @@
   © 2026 Recipe Finder Admin Panel | IS231 Web Technology
 </footer>
 
+<script src="admin-recipes.js"></script>
 </body>
 </html>

@@ -5,25 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Add Recipe | Recipe Finder</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="recipe-form.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/recipe-form.css">
 </head>
 <body>
 
   <header>
     <nav class="navbar">
-      <a href="index.html" class="logo">Recipe Finder</a>
+      <a href="admin-recipes.html" class="logo">Recipe Finder <span class="admin-badge">ADMIN</span></a>
       <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="browse.html">Recipes</a></li>
-        <li><a href="login.html">Login</a></li>
-        <li><a href="signup.html">Sign Up</a></li>
+        <li><a href="admin-recipes.html">Dashboard</a></li>
+        <li><a href="recipe-form.html" class="active" aria-current="page">Add Recipe</a></li>
+        <li><a href="Edit.html">Edit Recipe</a></li>
+        <li><a href="index.html">View Site</a></li>
       </ul>
     </nav>
   </header>
 
   <main class="auth-wrapper">
-    <section class="auth-card recipe-card">
+    <section class="auth-card auth-card-wide">
       <span class="hand">Got a tasty idea?</span>
       <h1>Add New Recipe</h1>
       <p class="auth-subtitle">Share your recipe with the community.</p>
@@ -163,15 +164,18 @@
 
         <!-- Buttons -->
         <button type="submit" class="btn btn-block">Save Recipe</button>
-        <a href="admin-recipes.html" class="btn btn-block cancel-btn">Cancel</a>
+        <a href="admin-recipes.html" class="btn btn-secondary btn-block cancel-btn">Cancel</a>
 
       </form>
     </section>
   </main>
 
   <footer class="footer">
-    <p>&copy; 2026 Recipe Finder | IS231 Web Technology</p>
+    <p>&copy; 2026 Recipe Finder Admin Panel | IS231 Web Technology</p>
   </footer>
+
+
+  <script src="js/recipe-form.js"></script>
 
 </body>
 </html>

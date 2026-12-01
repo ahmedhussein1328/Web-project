@@ -11,171 +11,170 @@
 </head>
 <body>
 
-  <header>
-    <nav class="navbar">
-      <a href="admin-recipes.html" class="logo">Recipe Finder <span class="admin-badge">ADMIN</span></a>
-      <ul class="nav-links">
-        <li><a href="admin-recipes.html">Dashboard</a></li>
-        <li><a href="recipe-form.html" class="active" aria-current="page">Add Recipe</a></li>
-        <li><a href="Edit.html">Edit Recipe</a></li>
-        <li><a href="index.html">View Site</a></li>
-      </ul>
-    </nav>
-  </header>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">Recipe Finder</a>
 
-  <main class="auth-wrapper">
-    <section class="auth-card auth-card-wide">
-      <span class="hand">Got a tasty idea?</span>
-      <h1>Add New Recipe</h1>
-      <p class="auth-subtitle">Share your recipe with the community.</p>
-      <p class="required-note">Fields marked with * are required.</p>
+            <ul class="nav-links" id="nav-links">
+            </ul>
+        </nav>
+    </header>
 
-      <form action="#" method="post">
+    <main class="auth-wrapper">
+        <section class="auth-card auth-card-wide">
+            <span class="hand">Got a tasty idea?</span>
+            <h1>Add New Recipe</h1>
+            <p class="auth-subtitle">Share your recipe with the community.</p>
+            <p class="required-note">Fields marked with * are required.</p>
 
-        <!-- Basic information -->
-        <h2>Basic Information</h2>
+            <form action="#" method="post">
 
-        <div class="form-group">
-          <label for="name" class="required">Recipe Name</label>
-          <input type="text" id="name" name="name" placeholder="e.g. Koshary" required>
-        </div>
+                <!-- Basic information -->
+                <h2>Basic Information</h2>
 
-        <div class="form-group">
-          <label for="course" class="required">Course</label>
-          <select id="course" name="course" required>
-            <option value="" disabled selected>Select course</option>
-            <option value="breakfast">Breakfast</option>
-            <option value="main">Main Course</option>
-            <option value="dessert">Dessert</option>
-            <option value="snack">Snack</option>
-            <option value="drink">Drink</option>
-          </select>
-        </div>
+                <div class="form-group">
+                    <label for="name" class="required">Recipe Name</label>
+                    <input type="text" id="name" name="name" placeholder="e.g. Koshary" required>
+                </div>
 
-        <div class="form-group">
-          <label for="cuisine">Cuisine</label>
-          <select id="cuisine" name="cuisine">
-            <option value="">Select cuisine</option>
-            <option value="egyptian">Egyptian</option>
-            <option value="italian">Italian</option>
-            <option value="asian">Asian</option>
-            <option value="mexican">Mexican</option>
-            <option value="american">American</option>
-            <option value="other">Other</option>
-          </select>
-        </div>
+                <div class="form-group">
+                    <label for="course" class="required">Course</label>
+                    <select id="course" name="course" required>
+                        <option value="" disabled selected>Select course</option>
+                        <option value="breakfast">Breakfast</option>
+                        <option value="main">Main Course</option>
+                        <option value="dessert">Dessert</option>
+                        <option value="snack">Snack</option>
+                        <option value="drink">Drink</option>
+                    </select>
+                </div>
 
-        <div class="form-group">
-          <label for="description" class="required">Description</label>
-          <textarea id="description" name="description" rows="3" placeholder="A short description of your recipe" required></textarea>
-        </div>
+                <div class="form-group">
+                    <label for="cuisine">Cuisine</label>
+                    <select id="cuisine" name="cuisine">
+                        <option value="">Select cuisine</option>
+                        <option value="egyptian">Egyptian</option>
+                        <option value="italian">Italian</option>
+                        <option value="asian">Asian</option>
+                        <option value="mexican">Mexican</option>
+                        <option value="american">American</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
 
-        <div class="form-group">
-          <label for="image">Recipe Image URL</label>
-          <input type="url" id="image" name="image" placeholder="https://example.com/photo.jpg">
-          <p class="form-hint">Enter a direct link to an image.</p>
-        </div>
+                <div class="form-group">
+                    <label for="description" class="required">Description</label>
+                    <textarea id="description" name="description" rows="3" placeholder="A short description of your recipe" required></textarea>
+                </div>
 
-        <!-- Time and difficulty -->
-        <h2>Time and Difficulty</h2>
+                <div class="form-group">
+                    <label for="image">Recipe Image URL</label>
+                    <input type="url" id="image" name="image" placeholder="https://example.com/photo.jpg">
+                    <p class="form-hint">Enter a direct link to an image.</p>
+                </div>
 
-        <div class="form-group">
-          <label for="prep-time" class="required">Preparation Time (minutes)</label>
-          <input type="number" id="prep-time" name="prep_time" min="1" required>
-        </div>
+                <!-- Time and difficulty -->
+                <h2>Time and Difficulty</h2>
 
-        <div class="form-group">
-          <label for="cook-time" class="required">Cooking Time (minutes)</label>
-          <input type="number" id="cook-time" name="cook_time" min="0" required>
-        </div>
+                <div class="form-group">
+                    <label for="prep-time" class="required">Preparation Time (minutes)</label>
+                    <input type="number" id="prep-time" name="prep_time" min="1" required>
+                </div>
 
-        <div class="form-group">
-          <label for="servings" class="required">Servings</label>
-          <input type="number" id="servings" name="servings" min="1" required>
-        </div>
+                <div class="form-group">
+                    <label for="cook-time" class="required">Cooking Time (minutes)</label>
+                    <input type="number" id="cook-time" name="cook_time" min="0" required>
+                </div>
 
-        <div class="form-group">
-          <label for="difficulty" class="required">Difficulty</label>
-          <select id="difficulty" name="difficulty" required>
-            <option value="" disabled selected>Select difficulty</option>
-            <option value="easy">Easy</option>
-            <option value="medium">Medium</option>
-            <option value="hard">Hard</option>
-          </select>
-        </div>
+                <div class="form-group">
+                    <label for="servings" class="required">Servings</label>
+                    <input type="number" id="servings" name="servings" min="1" required>
+                </div>
 
-        <!-- Ingredients -->
-        <h2>Ingredients</h2>
+                <div class="form-group">
+                    <label for="difficulty" class="required">Difficulty</label>
+                    <select id="difficulty" name="difficulty" required>
+                        <option value="" disabled selected>Select difficulty</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
 
-        <div class="form-group">
-          <label for="ingredient1" class="required">Ingredient 1</label>
-          <input type="text" id="ingredient1" name="ingredient1" placeholder="e.g. Rice" required>
-        </div>
-        <div class="form-group">
-          <label for="quantity1" class="required">Quantity 1</label>
-          <input type="text" id="quantity1" name="quantity1" placeholder="e.g. 2 cups" required>
-        </div>
+                <!-- Ingredients -->
+                <h2>Ingredients</h2>
 
-        <div class="form-group">
-          <label for="ingredient2" class="required">Ingredient 2</label>
-          <input type="text" id="ingredient2" name="ingredient2" placeholder="e.g. Lentils" required>
-        </div>
-        <div class="form-group">
-          <label for="quantity2" class="required">Quantity 2</label>
-          <input type="text" id="quantity2" name="quantity2" placeholder="e.g. 1 cup" required>
-        </div>
+                <div class="form-group">
+                    <label for="ingredient1" class="required">Ingredient 1</label>
+                    <input type="text" id="ingredient1" name="ingredient1" placeholder="e.g. Rice" required>
+                </div>
+                <div class="form-group">
+                    <label for="quantity1" class="required">Quantity 1</label>
+                    <input type="text" id="quantity1" name="quantity1" placeholder="e.g. 2 cups" required>
+                </div>
 
-        <div class="form-group">
-          <label for="ingredient3" class="required">Ingredient 3</label>
-          <input type="text" id="ingredient3" name="ingredient3" placeholder="e.g. Tomato sauce" required>
-        </div>
-        <div class="form-group">
-          <label for="quantity3" class="required">Quantity 3</label>
-          <input type="text" id="quantity3" name="quantity3" placeholder="e.g. 200 ml" required>
-        </div>
+                <div class="form-group">
+                    <label for="ingredient2" class="required">Ingredient 2</label>
+                    <input type="text" id="ingredient2" name="ingredient2" placeholder="e.g. Lentils" required>
+                </div>
+                <div class="form-group">
+                    <label for="quantity2" class="required">Quantity 2</label>
+                    <input type="text" id="quantity2" name="quantity2" placeholder="e.g. 1 cup" required>
+                </div>
 
-        <!-- Instructions -->
-        <h2>Instructions</h2>
+                <div class="form-group">
+                    <label for="ingredient3" class="required">Ingredient 3</label>
+                    <input type="text" id="ingredient3" name="ingredient3" placeholder="e.g. Tomato sauce" required>
+                </div>
+                <div class="form-group">
+                    <label for="quantity3" class="required">Quantity 3</label>
+                    <input type="text" id="quantity3" name="quantity3" placeholder="e.g. 200 ml" required>
+                </div>
 
-        <div class="form-group">
-          <label for="instructions" class="required">Preparation Instructions</label>
-          <textarea id="instructions" name="instructions" rows="6" placeholder="Write the steps of your recipe here" required></textarea>
-        </div>
+                <!-- Instructions -->
+                <h2>Instructions</h2>
 
-        <!-- Dietary options -->
-        <h2>Dietary Options</h2>
+                <div class="form-group">
+                    <label for="instructions" class="required">Preparation Instructions</label>
+                    <textarea id="instructions" name="instructions" rows="6" placeholder="Write the steps of your recipe here" required></textarea>
+                </div>
 
-        <div class="checkbox-group">
-          <input type="checkbox" id="vegetarian" name="vegetarian">
-          <label for="vegetarian">Vegetarian</label>
-        </div>
-        <div class="checkbox-group">
-          <input type="checkbox" id="vegan" name="vegan">
-          <label for="vegan">Vegan</label>
-        </div>
-        <div class="checkbox-group">
-          <input type="checkbox" id="gluten-free" name="gluten_free">
-          <label for="gluten-free">Gluten-Free</label>
-        </div>
-        <div class="checkbox-group">
-          <input type="checkbox" id="dairy-free" name="dairy_free">
-          <label for="dairy-free">Dairy-Free</label>
-        </div>
+                <!-- Dietary options -->
+                <h2>Dietary Options</h2>
 
-        <!-- Buttons -->
-        <button type="submit" class="btn btn-block">Save Recipe</button>
-        <a href="admin-recipes.html" class="btn btn-secondary btn-block cancel-btn">Cancel</a>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="vegetarian" name="vegetarian">
+                    <label for="vegetarian">Vegetarian</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="vegan" name="vegan">
+                    <label for="vegan">Vegan</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="gluten-free" name="gluten_free">
+                    <label for="gluten-free">Gluten-Free</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="dairy-free" name="dairy_free">
+                    <label for="dairy-free">Dairy-Free</label>
+                </div>
 
-      </form>
-    </section>
-  </main>
+                <!-- Buttons -->
+                <button type="submit" class="btn btn-block">Save Recipe</button>
+                <a href="admin-recipes.html" class="btn btn-secondary btn-block cancel-btn">Cancel</a>
 
-  <footer class="footer">
-    <p>&copy; 2026 Recipe Finder Admin Panel | IS231 Web Technology</p>
-  </footer>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Recipe Finder Admin Panel | IS231 Web Technology</p>
+    </footer>
 
 
-  <script src="js/recipe-form.js"></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/recipe-form.js" defer></script>
+    <script src="js/navbar.js" defer></script>
 
 </body>
 </html>

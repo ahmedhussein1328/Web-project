@@ -92,16 +92,8 @@
 /* Show selected recipe only */
 
 .recipe-section {
-	display: none;
-	margin-bottom: 50px;
-}
-
-	.recipe-section:target {
-		display: block;
-	}
-
-.recipe-details:not(:has(.recipe-section:target)) #pasta {
 	display: block;
+	margin-bottom: 50px;
 }
 
 /* Center recipe image and title */

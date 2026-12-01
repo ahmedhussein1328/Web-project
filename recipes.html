@@ -11,116 +11,72 @@
 </head>
 <body>
 
-  <header>
-    <nav class="navbar">
-      <a href="index.html" class="logo">Recipe Finder</a>
-      <ul class="nav-links">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="recipes.html" class="active">Recipes</a></li>
-        <li><a href="login.html">Login</a></li>
-        <li><a href="signup.html">Sign Up</a></li>
-      </ul>
-    </nav>
-  </header>
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">Recipe Finder</a>
+            <ul class="nav-links" id="nav-links">
+            </ul>
+        </nav>
+    </header>
 
-  <main class="browse-page">
+    <main class="browse-page">
 
-    <section class="browse-heading">
-      <span class="hand">What are we cooking?</span>
-      <h1>Browse Recipes</h1>
-      <p class="browse-subtitle">Search by recipe name or ingredient, or filter by course.</p>
-    </section>
+        <section class="browse-heading">
+            <span class="hand">What are we cooking?</span>
+            <h1>Browse Recipes</h1>
+            <p class="browse-subtitle">Search by recipe name or ingredient, or filter by course.</p>
+        </section>
 
-    <section class="filter-bar" aria-label="Search and filter recipes">
-      <form id="filter-form" action="recipes.html" method="get">
+        <section class="filter-bar" aria-label="Search and filter recipes">
+            <form id="filter-form" action="recipes.html" method="get">
 
-        <div class="form-group">
-          <label for="search-name">Recipe name</label>
-          <input type="text" id="search-name" name="name" placeholder="e.g. pasta">
-        </div>
+                <div class="form-group">
+                    <label for="search-name">Recipe name</label>
+                    <input type="text" id="search-name" name="name" placeholder="e.g. pasta">
+                </div>
 
-        <div class="form-group">
-          <label for="search-ingredient">Ingredient</label>
-          <input type="text" id="search-ingredient" name="ingredient" placeholder="e.g. garlic">
-        </div>
+                <div class="form-group">
+                    <label for="search-ingredient">Ingredient</label>
+                    <input type="text" id="search-ingredient" name="ingredient" placeholder="e.g. garlic">
+                </div>
 
-        <div class="form-group">
-          <label for="filter-course">Course</label>
-          <select id="filter-course" name="course">
-            <option value="">All courses</option>
-            <option value="Appetizer">Appetizer</option>
-            <option value="Main Course">Main Course</option>
-            <option value="Dessert">Dessert</option>
-          </select>
-        </div>
+                <div class="form-group">
+                    <label for="filter-course">Course</label>
+                    <select id="filter-course" name="course">
+                        <option value="">All courses</option>
+                        <option value="Appetizer">Appetizer</option>
+                        <option value="Main Course">Main Course</option>
+                        <option value="Dessert">Dessert</option>
+                    </select>
+                </div>
 
-        <div class="filter-actions">
-          <button type="submit" class="btn">Search</button>
-          <button type="reset" class="btn btn-secondary" id="reset-btn">Clear</button>
-        </div>
+                <div class="filter-actions">
+                    <button type="submit" class="btn">Search</button>
+                    <button type="reset" class="btn btn-secondary" id="reset-btn">Clear</button>
+                </div>
 
-      </form>
-    </section>
+            </form>
+        </section>
 
-    <p class="results-count" id="results-count" aria-live="polite">Showing 4 recipes</p>
+        <p class="results-count" id="results-count" aria-live="polite"></p>
 
-    <section class="recipe-grid" id="recipe-grid" aria-label="Recipe results">
+        <section class="recipe-grid" id="recipe-grid" aria-label="Recipe results">
+        </section>
 
-      <article class="recipe-card" data-name="Creamy Garlic Pasta" data-course="Main Course" data-ingredients="pasta, cooking cream, garlic, butter, black pepper, cheese">
-        <img src="images/pasta.jpg" alt="Creamy Garlic Pasta">
-        <div class="recipe-card-body">
-          <span class="course-tag">Main Course</span>
-          <h2>Creamy Garlic Pasta</h2>
-          <p>A creamy and delicious pasta recipe.</p>
-          <a href="recipe-details.html?id=pasta" class="btn">View Recipe</a>
-        </div>
-      </article>
+        <section class="empty-state" id="empty-state" hidden>
+            <span class="hand">Nothing here yet</span>
+            <h2>No recipes found</h2>
+            <p>We couldn't find a recipe that matches your search. Check the spelling, try a different ingredient, or clear the filters.</p>
+            <button type="button" class="btn" id="empty-reset">Clear filters</button>
+        </section>
 
-      <article class="recipe-card" data-name="Grilled Chicken" data-course="Main Course" data-ingredients="chicken breast, olive oil, garlic, paprika, lemon, black pepper">
-        <img src="images/chicken.jpg" alt="Grilled Chicken">
-        <div class="recipe-card-body">
-          <span class="course-tag">Main Course</span>
-          <h2>Grilled Chicken</h2>
-          <p>Juicy chicken with tasty spices.</p>
-          <a href="recipe-details.html?id=chicken" class="btn">View Recipe</a>
-        </div>
-      </article>
+    </main>
 
-      <article class="recipe-card" data-name="Fluffy Pancakes" data-course="Dessert" data-ingredients="flour, milk, egg, sugar, baking powder, butter, vanilla">
-        <img src="images/pancakes.jpg" alt="Fluffy Pancakes">
-        <div class="recipe-card-body">
-          <span class="course-tag">Dessert</span>
-          <h2>Fluffy Pancakes</h2>
-          <p>Soft pancakes for a lovely breakfast.</p>
-          <a href="recipe-details.html?id=pancakes" class="btn">View Recipe</a>
-        </div>
-      </article>
+    <footer class="footer">
+        <p>&copy; 2026 Recipe Finder | IS231 Web Technology</p>
+    </footer>
 
-      <article class="recipe-card" data-name="Fresh Vegetable Salad" data-course="Appetizer" data-ingredients="tomato, cucumber, lettuce, carrot, olive oil, lemon juice, black pepper">
-        <img src="images/salad.jpg" alt="Fresh Vegetable Salad">
-        <div class="recipe-card-body">
-          <span class="course-tag">Appetizer</span>
-          <h2>Fresh Vegetable Salad</h2>
-          <p>A fresh and healthy mix of vegetables.</p>
-          <a href="recipe-details.html?id=salad" class="btn">View Recipe</a>
-        </div>
-      </article>
-
-    </section>
-
-    <section class="empty-state" id="empty-state" hidden>
-      <span class="hand">Nothing here yet</span>
-      <h2>No recipes found</h2>
-      <p>We couldn't find a recipe that matches your search. Check the spelling, try a different ingredient, or clear the filters.</p>
-      <button type="button" class="btn" id="empty-reset">Clear filters</button>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <p>&copy; 2026 Recipe Finder | IS231 Web Technology</p>
-  </footer>
-
-  <script src="js/recipes.js"></script>
+    <script src="js/recipes.js"></script>
+    <script src="js/navbar.js"></script>
 </body>
 </html>

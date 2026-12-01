@@ -195,3 +195,34 @@ h1, h2, h3 {
   padding: 18px;
   font-size: 0.9rem;
 }
+
+
+.home-wrapper {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.home-content {
+    max-width: 750px;
+}
+
+    .home-content h1 {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: 55px;
+        margin: 15px 0;
+    }
+
+    .home-content p {
+        font-size: 16px;
+        line-height: 1.8;
+        margin-bottom: 30px;
+    }
+
+    .home-content .hand {
+        font-family: 'Caveat', cursive;
+        font-size: 28px;
+    }

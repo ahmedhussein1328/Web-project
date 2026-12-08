@@ -1,6 +1,10 @@
 
 function getUsers() {
-    return JSON.parse(localStorage.getItem("users")) || [];
+    try {
+        return JSON.parse(localStorage.getItem("users")) || [];
+    } catch (e) {
+        return [];
+    }
 }
 
 function showMessage(element, message, success) {
@@ -23,8 +27,28 @@ if (signupForm) {
         var role = document.getElementById("role").value;
         var message = document.getElementById("signupMessage");
 
+        if (!name) {
+            showMessage(message, "Please enter your full name.", false);
+            return;
+        }
+
+        if (!email) {
+            showMessage(message, "Please enter your email.", false);
+            return;
+        }
+
+        if (password.length < 8) {
+            showMessage(message, "Password must be at least 8 characters.", false);
+            return;
+        }
+
         if (password !== confirmPassword) {
             showMessage(message, "Passwords do not match.", false);
+            return;
+        }
+
+        if (!role) {
+            showMessage(message, "Please select an account type.", false);
             return;
         }
 
@@ -67,7 +91,14 @@ if (loginForm) {
 
         var email = document.getElementById("email").value.trim().toLowerCase();
         var password = document.getElementById("password").value;
+        var roleSelect = document.getElementById("role");
+        var role = roleSelect ? roleSelect.value : "";
         var message = document.getElementById("loginMessage");
+
+        if (!email || !password) {
+            showMessage(message, "Please enter your email and password.", false);
+            return;
+        }
 
         var users = getUsers();
 
@@ -77,6 +108,11 @@ if (loginForm) {
 
         if (!user) {
             showMessage(message, "Invalid email or password.", false);
+            return;
+        }
+
+        if (role && user.role !== role) {
+            showMessage(message, "Selected role does not match this account.", false);
             return;
         }
 

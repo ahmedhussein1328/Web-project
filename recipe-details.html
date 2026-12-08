@@ -1,52 +1,48 @@
-﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recipe Details</title>
-
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/recipe-pages.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Details | Recipe Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/recipe-details.css">
 </head>
-
 <body>
 
-    <!-- Navigation Bar -->
-    <header>
-        <nav class="navbar">
-            <a href="index.html" class="logo">Recipe Finder</a>
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">Recipe Finder</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="recipes.html">Recipes</a></li>
+        <li><a href="favorites.html">Favorites</a></li>
+        <li><a href="login.html">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
 
-            <ul class="nav-links" id="nav-links">
-            </ul>
-        </nav>
-    </header>
+  <main class="recipe-details">
 
+    <span class="hand">Let's get cooking</span>
+    <h1>Recipe Details</h1>
+    <p class="page-description">
+      Discover the ingredients and instructions for your favorite recipes.
+    </p>
 
-    <main class="recipe-details">
+    <div id="recipe-container"></div>
+    <p id="empty-message" class="page-description" hidden>Recipe not found.</p>
 
-        <h1>Recipe Details</h1>
-        <p class="page-description">
-            Discover the ingredients and instructions for your favorite recipes.
-        </p>
+  </main>
 
-        <div id="recipe-container"></div>
+  <footer class="footer">
+    <p>&copy; 2026 Recipe Finder | IS231 Web Technology</p>
+  </footer>
 
-        <p id="empty-message" hidden>
-            Recipe not found. Please choose a recipe from the recipes page.
-        </p>
-
-    </main>
-
-
-    <footer>
-        <p>Recipe Finder - Enjoy Your Food!</p>
-    </footer>
-
-
-    <script src="js/storage.js" defer></script>
-    <script src="js/recipe-details.js" defer></script>
-    <script src="js/navbar.js" defer></script>
+  <script src="js/storage.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/recipe-details.js"></script>
 
 </body>
 </html>

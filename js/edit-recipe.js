@@ -1,59 +1,187 @@
 // Edit Recipe page
 
-var form = document.querySelector("form");
+var form = document.getElementById("edit-form") || document.querySelector("form");
+var recipeSelect = document.getElementById("recipe-select");
+var selectMessage = document.getElementById("select-message");
 
-// get the recipe id from the link, for example Edit.html?id=123
 var params = new URLSearchParams(window.location.search);
-var recipeId = params.get("id");
+var requestedId = params.get("id");
+var selectedRecipeId = null;
 
-// if there is no id, we edit the sample Koshary recipe
-if (recipeId === null) {
-  recipeId = "koshary";
-}
-
-// get all saved recipes
-var recipes = JSON.parse(localStorage.getItem("recipes")) || [];
-
-// look for the recipe with this id
-var foundIndex = -1;
-for (var i = 0; i < recipes.length; i++) {
-  if (String(recipes[i].id) === String(recipeId)) {
-    foundIndex = i;
+function loadAllRecipes() {
+  if (typeof getStoredRecipes === "function") {
+    return getStoredRecipes();
+  }
+  try {
+    return JSON.parse(localStorage.getItem("recipes")) || [];
+  } catch (e) {
+    return [];
   }
 }
 
-// if the recipe was saved before, fill the form with its data
-// (if not, the form keeps the Koshary values written in the HTML)
-if (foundIndex !== -1) {
-  fillForm(recipes[foundIndex]);
+function showSelectMessage(text) {
+  if (!selectMessage) return;
+  if (text) {
+    selectMessage.textContent = text;
+    selectMessage.hidden = false;
+  } else {
+    selectMessage.textContent = "";
+    selectMessage.hidden = true;
+  }
+}
+
+function findRecipeById(recipes, id) {
+  if (id === null || id === undefined || id === "") {
+    return -1;
+  }
+  for (var i = 0; i < recipes.length; i++) {
+    if (String(recipes[i].id) === String(id)) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+function populateRecipeDropdown(recipes) {
+  if (!recipeSelect) return;
+
+  recipeSelect.innerHTML = "";
+
+  var defaultOption = document.createElement("option");
+  defaultOption.value = "";
+  defaultOption.textContent = recipes.length > 0
+    ? "-- Choose a recipe --"
+    : "-- No recipes available --";
+  recipeSelect.appendChild(defaultOption);
+
+  for (var i = 0; i < recipes.length; i++) {
+    var option = document.createElement("option");
+    option.value = String(recipes[i].id);
+    option.textContent = recipes[i].name || ("Recipe " + (i + 1));
+    recipeSelect.appendChild(option);
+  }
+
+  recipeSelect.disabled = recipes.length === 0;
+}
+
+function normalizeCourseValue(course) {
+  if (!course) return "";
+  var map = {
+    "breakfast": "breakfast",
+    "main course": "main",
+    "main": "main",
+    "dessert": "dessert",
+    "snack": "snack",
+    "appetizer": "snack",
+    "drink": "drink"
+  };
+  return map[String(course).toLowerCase()] || String(course).toLowerCase();
+}
+
+function normalizeSelectValue(value) {
+  return value ? String(value).toLowerCase() : "";
 }
 
 function fillForm(recipe) {
-  document.getElementById("name").value = recipe.name;
-  document.getElementById("course").value = recipe.course;
-  document.getElementById("cuisine").value = recipe.cuisine;
-  document.getElementById("description").value = recipe.description;
-  document.getElementById("image").value = recipe.image;
-  document.getElementById("prep-time").value = recipe.prepTime;
-  document.getElementById("cook-time").value = recipe.cookTime;
-  document.getElementById("servings").value = recipe.servings;
-  document.getElementById("difficulty").value = recipe.difficulty;
-  document.getElementById("instructions").value = recipe.instructions;
+  document.getElementById("name").value = recipe.name || "";
+  document.getElementById("course").value = normalizeCourseValue(recipe.course);
+  document.getElementById("cuisine").value = normalizeSelectValue(recipe.cuisine);
+  document.getElementById("description").value = recipe.description || "";
+  document.getElementById("image").value = recipe.image || "";
+  document.getElementById("prep-time").value = recipe.prepTime !== undefined ? recipe.prepTime : 10;
+  document.getElementById("cook-time").value = recipe.cookTime !== undefined ? recipe.cookTime : 0;
+  document.getElementById("servings").value = recipe.servings !== undefined ? recipe.servings : 1;
+  document.getElementById("difficulty").value = normalizeSelectValue(recipe.difficulty);
 
-  for (var j = 0; j < 3; j++) {
-    document.getElementById("ingredient" + (j + 1)).value = recipe.ingredients[j].name;
-    document.getElementById("quantity" + (j + 1)).value = recipe.ingredients[j].quantity;
+  if (Array.isArray(recipe.instructions)) {
+    document.getElementById("instructions").value = recipe.instructions.join("\n");
+  } else {
+    document.getElementById("instructions").value = recipe.instructions || "";
   }
 
-  document.getElementById("vegetarian").checked = recipe.vegetarian;
-  document.getElementById("vegan").checked = recipe.vegan;
-  document.getElementById("gluten-free").checked = recipe.glutenFree;
-  document.getElementById("dairy-free").checked = recipe.dairyFree;
+  for (var j = 0; j < 3; j++) {
+    var ing = recipe.ingredients && recipe.ingredients[j];
+    if (ing && typeof ing === "object") {
+      document.getElementById("ingredient" + (j + 1)).value = ing.name || "";
+      document.getElementById("quantity" + (j + 1)).value = ing.quantity || "";
+    } else if (typeof ing === "string") {
+      document.getElementById("ingredient" + (j + 1)).value = ing;
+      document.getElementById("quantity" + (j + 1)).value = "";
+    } else {
+      document.getElementById("ingredient" + (j + 1)).value = "";
+      document.getElementById("quantity" + (j + 1)).value = "";
+    }
+  }
+
+  document.getElementById("vegetarian").checked = Boolean(recipe.vegetarian);
+  document.getElementById("vegan").checked = Boolean(recipe.vegan);
+  document.getElementById("gluten-free").checked = Boolean(recipe.glutenFree);
+  document.getElementById("dairy-free").checked = Boolean(recipe.dairyFree);
+}
+
+function selectRecipeById(id) {
+  var recipes = loadAllRecipes();
+  var index = findRecipeById(recipes, id);
+
+  if (index === -1) {
+    selectedRecipeId = null;
+    if (form) form.hidden = true;
+    return false;
+  }
+
+  selectedRecipeId = recipes[index].id;
+  if (recipeSelect) {
+    recipeSelect.value = String(selectedRecipeId);
+  }
+  fillForm(recipes[index]);
+  if (form) form.hidden = false;
+  showSelectMessage("");
+  return true;
+}
+
+// Initialize dropdown on page load
+var initialRecipes = loadAllRecipes();
+populateRecipeDropdown(initialRecipes);
+
+if (initialRecipes.length === 0) {
+  if (form) form.hidden = true;
+  showSelectMessage("No recipes are currently stored. Please add a recipe first.");
+} else if (requestedId !== null && requestedId !== "") {
+  if (!selectRecipeById(requestedId)) {
+    showSelectMessage("The requested recipe was not found. Please select a recipe to edit.");
+  }
+} else {
+  if (form) form.hidden = true;
+  showSelectMessage("Please choose a recipe from the dropdown to load its details.");
+}
+
+// Load selected recipe when user changes the dropdown
+if (recipeSelect) {
+  recipeSelect.addEventListener("change", function () {
+    var chosenId = recipeSelect.value;
+
+    if (!chosenId) {
+      selectedRecipeId = null;
+      if (form) form.hidden = true;
+      showSelectMessage("Please choose a recipe from the dropdown to load its details.");
+      return;
+    }
+
+    if (!selectRecipeById(chosenId)) {
+      showSelectMessage("Selected recipe could not be found.");
+    }
+  });
 }
 
 // when the user clicks "Update Recipe"
 form.addEventListener("submit", function (event) {
   event.preventDefault();
+
+  if (selectedRecipeId === null || selectedRecipeId === "") {
+    showSelectMessage("Please select a recipe to edit before updating.");
+    alert("Please select a recipe to edit first.");
+    return;
+  }
 
   var name = document.getElementById("name").value.trim();
   var course = document.getElementById("course").value;
@@ -69,6 +197,11 @@ form.addEventListener("submit", function (event) {
   // check the values
   if (name === "") {
     alert("Please enter the recipe name.");
+    return;
+  }
+
+  if (course === "") {
+    alert("Please select a course.");
     return;
   }
 
@@ -92,6 +225,11 @@ form.addEventListener("submit", function (event) {
     return;
   }
 
+  if (difficulty === "") {
+    alert("Please select a difficulty.");
+    return;
+  }
+
   if (instructions === "") {
     alert("Please write the instructions.");
     return;
@@ -110,17 +248,31 @@ form.addEventListener("submit", function (event) {
     ingredients.push({ name: ingredientName, quantity: quantity });
   }
 
+  // Re-read recipes from localStorage and locate the selected recipe by ID
+  var latestRecipes = loadAllRecipes();
+  var targetIndex = findRecipeById(latestRecipes, selectedRecipeId);
+
+  if (targetIndex === -1) {
+    showSelectMessage("Selected recipe was not found in storage. Update cancelled.");
+    alert("Selected recipe was not found. Cannot update.");
+    return;
+  }
+
+  var existing = latestRecipes[targetIndex];
+
   var updatedRecipe = {
-    id: recipeId,
+    id: existing.id,
+    icon: existing.icon || "🍽️",
     name: name,
     course: course,
     cuisine: cuisine,
     description: description,
     image: image,
-    prepTime: prepTime,
-    cookTime: cookTime,
-    servings: servings,
+    prepTime: Number(prepTime),
+    cookTime: Number(cookTime),
+    servings: Number(servings),
     difficulty: difficulty,
+    status: existing.status || "Published",
     ingredients: ingredients,
     instructions: instructions,
     vegetarian: document.getElementById("vegetarian").checked,
@@ -129,15 +281,8 @@ form.addEventListener("submit", function (event) {
     dairyFree: document.getElementById("dairy-free").checked
   };
 
-  // keep the original id type if the recipe already exists
-  if (foundIndex !== -1) {
-    updatedRecipe.id = recipes[foundIndex].id;
-    recipes[foundIndex] = updatedRecipe;   // replace the old recipe
-  } else {
-    recipes.push(updatedRecipe);           // first time saving the sample
-  }
-
-  localStorage.setItem("recipes", JSON.stringify(recipes));
+  latestRecipes[targetIndex] = updatedRecipe;
+  localStorage.setItem("recipes", JSON.stringify(latestRecipes));
 
   alert("Recipe updated successfully!");
   window.location.href = "admin-recipes.html";

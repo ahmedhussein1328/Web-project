@@ -1,47 +1,48 @@
-﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Favorites</title>
-
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/recipe-pages.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favorites | Recipe Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/favorites.css">
 </head>
-
 <body>
 
+  <header>
     <nav class="navbar">
-        <a href="index.html" class="logo">Recipe Finder</a>
-
-        <ul class="nav-links" id="nav-links">
-        </ul>
+      <a href="index.html" class="logo">Recipe Finder</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="recipes.html">Recipes</a></li>
+        <li><a href="favorites.html" class="active" aria-current="page">Favorites</a></li>
+        <li><a href="login.html">Logout</a></li>
+      </ul>
     </nav>
+  </header>
 
-    <main class="favorites-page">
+  <main class="favorites-page">
 
-        <h1>My Favorite Recipes</h1>
+    <span class="hand">Saved for later</span>
+    <h1>My Favorite Recipes</h1>
+    <p class="favorites-description">
+        All your favorite recipes in one place!
+    </p>
 
-        <p class="favorites-description">
-            All your favorite recipes in one place!
-        </p>
+    <p id="emptyMessage" class="favorites-description" hidden></p>
 
-        <div class="favorites-list" id="favoritesList"></div>
+    <div class="favorites-list" id="favoritesList"></div>
+  </main>
 
-        <p id="emptyMessage">
-            You haven't added any favorite recipes yet.
-        </p>
+  <footer class="footer">
+    <p>&copy; 2026 Recipe Finder | IS231 Web Technology</p>
+  </footer>
 
-    </main>
+  <script src="js/storage.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/favorites.js"></script>
 
-    <footer class="footer">
-        <p>© 2026 Recipe Finder. All rights reserved.</p>
-    </footer>
-
-
-    <script src="js/storage.js" defer></script>
-    <script src="js/favorites.js" defer></script>
-    <script src="js/navbar.js"></script>
 </body>
 </html>

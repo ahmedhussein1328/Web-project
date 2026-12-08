@@ -18,7 +18,7 @@
         <li><a href="admin-recipes.html">Dashboard</a></li>
         <li><a href="recipe-form.html">Add Recipe</a></li>
         <li><a href="Edit.html" class="active" aria-current="page">Edit Recipe</a></li>
-        <li><a href="index.html">View Site</a></li>
+        <li><a href="login.html" id="admin-logout">Logout</a></li>
       </ul>
     </nav>
   </header>
@@ -30,7 +30,15 @@
           <p class="auth-subtitle">Update the details of your recipe.</p>
           <p class="required-note">Fields marked with * are required.</p>
 
-          <form action="#" method="post">
+          <div class="form-group">
+            <label for="recipe-select">Select a Recipe to Edit</label>
+            <select id="recipe-select" name="recipe_select">
+              <option value="">-- Choose a recipe --</option>
+            </select>
+            <p id="select-message" class="form-hint" hidden></p>
+          </div>
+
+          <form id="edit-form" action="#" method="post" hidden>
 
             <!-- Basic information -->
             <h2>Basic Information</h2>
@@ -72,7 +80,7 @@
 
             <div class="form-group">
               <label for="image">Recipe Image URL</label>
-              <input type="url" id="image" name="image" value="https://example.com/koshary.jpg">
+              <input type="text" id="image" name="image" value="https://example.com/koshary.jpg">
               <p class="form-hint">Enter a direct link to an image.</p>
             </div>
 
@@ -177,6 +185,7 @@
     <p>&copy; 2026 Recipe Finder Admin Panel | IS231 Web Technology</p>
   </footer>
 
+  <script src="js/storage.js"></script>
   <script src="js/edit-recipe.js"></script>
 </body>
 </html>

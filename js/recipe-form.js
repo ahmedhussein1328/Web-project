@@ -2,6 +2,14 @@
 
 var form = document.querySelector("form");
 
+var courseIcons = {
+  breakfast: "🥞",
+  main: "🍝",
+  dessert: "🍰",
+  snack: "🥗",
+  drink: "🥭"
+};
+
 form.addEventListener("submit", function (event) {
   // stop the page from reloading
   event.preventDefault();
@@ -24,6 +32,11 @@ form.addEventListener("submit", function (event) {
     return;
   }
 
+  if (course === "") {
+    alert("Please select a course.");
+    return;
+  }
+
   if (description === "") {
     alert("Please enter a description.");
     return;
@@ -41,6 +54,11 @@ form.addEventListener("submit", function (event) {
 
   if (servings === "" || Number(servings) < 1) {
     alert("Servings must be at least 1.");
+    return;
+  }
+
+  if (difficulty === "") {
+    alert("Please select a difficulty.");
     return;
   }
 
@@ -66,15 +84,17 @@ form.addEventListener("submit", function (event) {
   // put everything in one object
   var recipe = {
     id: Date.now(),
+    icon: courseIcons[course] || "🍽️",
     name: name,
     course: course,
     cuisine: cuisine,
     description: description,
     image: image,
-    prepTime: prepTime,
-    cookTime: cookTime,
-    servings: servings,
+    prepTime: Number(prepTime),
+    cookTime: Number(cookTime),
+    servings: Number(servings),
     difficulty: difficulty,
+    status: "Published",
     ingredients: ingredients,
     instructions: instructions,
     vegetarian: document.getElementById("vegetarian").checked,
@@ -84,7 +104,9 @@ form.addEventListener("submit", function (event) {
   };
 
   // get the old recipes from localStorage (or an empty list)
-  var recipes = JSON.parse(localStorage.getItem("recipes")) || [];
+  var recipes = typeof getStoredRecipes === "function"
+    ? getStoredRecipes()
+    : (JSON.parse(localStorage.getItem("recipes")) || []);
 
   // add the new recipe and save
   recipes.push(recipe);
@@ -93,6 +115,11 @@ form.addEventListener("submit", function (event) {
   alert("Recipe saved successfully!");
   form.reset();
 
-  // go back to the dashboard
-  window.location.href = "admin-recipes.html";
+  // go back to the appropriate page based on role
+  var user = typeof getCurrentUser === "function" ? getCurrentUser() : null;
+  if (user && user.role !== "admin") {
+    window.location.href = "recipes.html";
+  } else {
+    window.location.href = "admin-recipes.html";
+  }
 });

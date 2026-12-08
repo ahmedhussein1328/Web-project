@@ -4,118 +4,175 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin Dashboard | Recipe Finder</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="recipe-form.css">
-  <link rel="stylesheet" href="admin-recipes.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin-recipes.css">
 </head>
-
 <body>
 
-<header class="navbar admin-navbar">
-  <a class="logo" href="admin-recipes.html">Recipe Finder <span class="admin-badge">Admin</span></a>
+  <header>
+    <nav class="navbar">
+      <a href="admin-recipes.html" class="logo">Recipe Finder <span class="admin-badge">ADMIN</span></a>
+      <ul class="nav-links">
+        <li><a href="admin-recipes.html" class="active" aria-current="page">Dashboard</a></li>
+        <li><a href="recipe-form.html">Add Recipe</a></li>
+        <li><a href="Edit.html">Edit Recipe</a></li>
+        <li><a href="login.html" id="admin-logout">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <nav>
-    <ul class="nav-links">
-      <li><a class="active" href="admin-recipes.html">Dashboard</a></li>
-      <li><a href="add-recipe.html">Add Recipe</a></li>
-      <li><a href="admin-categories.html">Categories</a></li>
-      <li><a href="index.html">View Site</a></li>
-      <li><a href="login.html">Log Out</a></li>
-    </ul>
-  </nav>
-</header>
+  <main class="admin-main">
 
-<main class="admin-main">
-
-  <section class="admin-heading">
-    <div>
-      <p class="hand">A little kitchen management</p>
-      <h1>Recipe Dashboard</h1>
-      <p class="admin-subtitle">Keep your recipes fresh, organized, and easy to find.</p>
-    </div>
-
-    <a class="btn add-btn" href="add-recipe.html">
-      <span>＋</span> Add New Recipe
-    </a>
-  </section>
-
-  <section class="stats-grid">
-
-    <article class="stat-card">
-      <span class="stat-icon">▤</span>
+    <section class="admin-heading">
       <div>
-        <p class="stat-label">Total Recipes</p>
-        <p class="stat-number" id="statTotal">0</p>
-      </div>
-    </article>
-
-    <article class="stat-card stat-salmon">
-      <span class="stat-icon">♡</span>
-      <div>
-        <p class="stat-label">Categories</p>
-        <p class="stat-number" id="statCategories">0</p>
-      </div>
-    </article>
-
-    <article class="stat-card stat-sage">
-      <span class="stat-icon">✓</span>
-      <div>
-        <p class="stat-label">Published</p>
-        <p class="stat-number" id="statPublished">0</p>
-      </div>
-    </article>
-
-  </section>
-
-  <section class="recipes-panel">
-
-    <div class="panel-top">
-      <div>
-        <p class="hand">What's cooking?</p>
-        <h2>All Recipes</h2>
+        <p class="hand">A little kitchen management</p>
+        <h1>Recipe Dashboard</h1>
+        <p class="admin-subtitle">Keep your recipes fresh, organized, and easy to find.</p>
       </div>
 
-      <p class="table-note">Recipe management</p>
-    </div>
+      <a class="btn add-btn" href="recipe-form.html">
+        <span>＋</span> Add New Recipe
+      </a>
+    </section>
 
-    <div class="table-wrap">
+    <section class="stats-grid">
 
-      <table class="recipe-table">
+      <article class="stat-card">
+        <span class="stat-icon">▤</span>
+        <div>
+          <p class="stat-label">Total Recipes</p>
+          <p class="stat-number" id="statTotal">12</p>
+        </div>
+      </article>
 
-        <thead>
-          <tr>
-            <th>Recipe Name</th>
-            <th>Course</th>
-            <th>Cuisine</th>
-            <th>Difficulty</th>
-            <th>Status</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
+      <article class="stat-card stat-salmon">
+        <span class="stat-icon">♡</span>
+        <div>
+          <p class="stat-label">Categories</p>
+          <p class="stat-number" id="statCategories">5</p>
+        </div>
+      </article>
 
-        <tbody id="recipeBody"></tbody>
+      <article class="stat-card stat-sage">
+        <span class="stat-icon">✓</span>
+        <div>
+          <p class="stat-label">Published</p>
+          <p class="stat-number" id="statPublished">10</p>
+        </div>
+      </article>
 
-      </table>
+    </section>
 
-    </div>
+    <section class="recipes-panel">
 
-    <div class="panel-footer">
-      <span>Showing <strong id="shownCount">0</strong> recipes</span>
-      <span>Recipe Finder Admin</span>
-    </div>
+      <div class="panel-top">
+        <div>
+          <p class="hand">What's cooking?</p>
+          <h2>All Recipes</h2>
+        </div>
 
-  </section>
+        <p class="table-note">Recipe management</p>
+      </div>
 
-</main>
+      <div class="table-wrap">
 
-<footer class="footer">
-  © 2026 Recipe Finder Admin Panel | IS231 Web Technology
-</footer>
+        <table class="recipe-table">
 
-<script src="admin-recipes.js"></script>
+          <thead>
+            <tr>
+              <th>Recipe Name</th>
+              <th>Course</th>
+              <th>Cuisine</th>
+              <th>Difficulty</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="recipeBody">
+
+            <tr>
+              <td><span class="recipe-mark">🥞</span>Fluffy Pancakes</td>
+              <td>Breakfast</td>
+              <td>American</td>
+              <td><span class="difficulty easy">Easy</span></td>
+              <td><span class="status published">Published</span></td>
+              <td class="actions">
+                <a class="action-link edit" href="Edit.html">Edit</a>
+                <a class="action-link delete" href="#">Delete</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td><span class="recipe-mark">🍝</span>Creamy Pasta</td>
+              <td>Main Course</td>
+              <td>Italian</td>
+              <td><span class="difficulty medium">Medium</span></td>
+              <td><span class="status published">Published</span></td>
+              <td class="actions">
+                <a class="action-link edit" href="Edit.html">Edit</a>
+                <a class="action-link delete" href="#">Delete</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td><span class="recipe-mark">🍰</span>Chocolate Cake</td>
+              <td>Dessert</td>
+              <td>American</td>
+              <td><span class="difficulty medium">Medium</span></td>
+              <td><span class="status published">Published</span></td>
+              <td class="actions">
+                <a class="action-link edit" href="Edit.html">Edit</a>
+                <a class="action-link delete" href="#">Delete</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td><span class="recipe-mark">🍚</span>Egyptian Koshari</td>
+              <td>Main Course</td>
+              <td>Egyptian</td>
+              <td><span class="difficulty medium">Medium</span></td>
+              <td><span class="status published">Published</span></td>
+              <td class="actions">
+                <a class="action-link edit" href="Edit.html">Edit</a>
+                <a class="action-link delete" href="#">Delete</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td><span class="recipe-mark">🥭</span>Mango Smoothie</td>
+              <td>Drink</td>
+              <td>Other</td>
+              <td><span class="difficulty easy">Easy</span></td>
+              <td><span class="status draft">Draft</span></td>
+              <td class="actions">
+                <a class="action-link edit" href="Edit.html">Edit</a>
+                <a class="action-link delete" href="#">Delete</a>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+
+      </div>
+
+      <div class="panel-footer">
+        <span>Showing <strong id="shownCount">5</strong> sample recipes</span>
+        <span>Recipe Finder Admin</span>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Recipe Finder Admin Panel | IS231 Web Technology</p>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/admin-recipes.js"></script>
+
 </body>
 </html>

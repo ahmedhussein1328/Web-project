@@ -1,47 +1,166 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | Recipe Finder</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | Recipe Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
 
-    <header>
-        <nav class="navbar">
-            <a href="index.html" class="logo">Recipe Finder</a>
+  <header>
+    <nav class="navbar">
+      <a href="index.html" class="logo">Recipe Finder</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+        <li><a href="recipes.html">Recipes</a></li>
+        <li><a href="favorites.html">Favorites</a></li>
+        <li><a href="login.html">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
 
-            <ul class="nav-links" id="nav-links">
-            </ul>
-        </nav>
-    </header>
+  <main>
 
-    <main class="home-wrapper">
-        <section class="home-content">
-            <span class="hand">Welcome to Recipe Finder</span>
+    <section class="hero container">
 
-            <h1>Discover Your Next Favorite Recipe</h1>
+        <div class="hero-content">
 
-            <p>
-                Explore delicious recipes, discover new meals,
-                and save your favorite dishes in one place.
+            <span class="hand">Good food, good mood</span>
+
+            <h1>
+                Discover Your
+                <span>Favorite</span>
+                Recipes
+            </h1>
+
+            <p class="description">
+                Find delicious recipes, explore new flavors,
+                and make every meal special.
+
+                Your next favorite dish is just one click away!
             </p>
 
-            <a href="recipes.html" class="btn">
-                Browse Recipes
-            </a>
-        </section>
-    </main>
+            <div class="hero-buttons">
 
-    <footer class="footer">
-        <p>&copy; 2026 Recipe Finder | IS231 Web Technology</p>
-    </footer>
-    <script src="js/navbar.js" defer></script>
+                <a href="recipes.html" class="btn">
+                    Explore Recipes →
+                </a>
+
+                <a href="signup.html" class="btn btn-secondary">
+                    Join Us
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=85"
+                alt="Healthy delicious food"
+            >
+
+            <div class="image-label">
+                ❤️ Made with Love
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= CATEGORIES ================= -->
+
+    <section class="categories">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span class="hand">Explore our menu</span>
+
+                <h2>What Are You Craving?</h2>
+
+                <p>
+                    Choose your favorite category and discover
+                    something delicious.
+                </p>
+
+            </div>
+
+            <div class="category-container">
+
+                <a href="recipes.html?course=Appetizer"
+                   class="category-card appetizer">
+
+                    <span class="category-icon">🥗</span>
+
+                    <h3>Appetizers</h3>
+
+                    <p>Start your meal perfectly</p>
+
+                </a>
+
+                <a href="recipes.html?course=Main%20Course"
+                   class="category-card main-course">
+
+                    <span class="category-icon">🍝</span>
+
+                    <h3>Main Courses</h3>
+
+                    <p>Delicious meals for everyone</p>
+
+                </a>
+
+                <a href="recipes.html?course=Dessert"
+                   class="category-card dessert">
+
+                    <span class="category-icon">🍰</span>
+
+                    <h3>Desserts</h3>
+
+                    <p>Sweet moments and happiness</p>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= CALL TO ACTION ================= -->
+
+    <section class="cta container">
+
+        <div class="cta-content">
+
+            <h2>Ready to Start Cooking?</h2>
+
+            <p>
+                Join our community and save your favorite recipes.
+                Discover new dishes and enjoy cooking every day!
+            </p>
+
+            <a href="signup.html" class="btn">
+                Create Account →
+            </a>
+
+        </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Recipe Finder | IS231 Web Technology</p>
+  </footer>
+
+  <script src="js/navbar.js"></script>
+
 </body>
 </html>

@@ -1,10 +1,21 @@
-var recipes = getStoredRecipes();
-
 var favoritesList = document.getElementById("favoritesList");
 var emptyMessage = document.getElementById("emptyMessage");
 
+function escapeHTML(str) {
+    var div = document.createElement("div");
+    div.textContent = str == null ? "" : String(str);
+    return div.innerHTML;
+}
+
 function showFavorites() {
+    if (!favoritesList || !emptyMessage) {
+        return;
+    }
+
+    var recipes = getStoredRecipes();
     var user = getCurrentUser();
+
+    favoritesList.innerHTML = "";
 
     if (!user || !user.id) {
         emptyMessage.textContent = "Please login to view your favorite recipes.";
@@ -15,10 +26,10 @@ function showFavorites() {
     var favorites = getUserFavorites();
 
     var favoriteRecipes = recipes.filter(function (recipe) {
-        return favorites.includes(recipe.id);
+        return favorites.some(function (favId) {
+            return String(favId) === String(recipe.id);
+        });
     });
-
-    favoritesList.innerHTML = "";
 
     if (favoriteRecipes.length === 0) {
         emptyMessage.textContent = "You haven't added any favorite recipes yet.";
@@ -32,18 +43,22 @@ function showFavorites() {
         var card = document.createElement("div");
         card.className = "favorite-card";
 
+        var imageHtml = recipe.image
+            ? `<img src="${escapeHTML(recipe.image)}" alt="${escapeHTML(recipe.name)}">`
+            : "";
+
         card.innerHTML = `
-            <img src="${recipe.image}" alt="${recipe.name}">
+            ${imageHtml}
 
             <div class="favorite-info">
-                <h2>${recipe.name}</h2>
-                <p>${recipe.description}</p>
+                <h2>${escapeHTML(recipe.name)}</h2>
+                <p>${escapeHTML(recipe.description || "")}</p>
 
                 <a href="recipe-details.html?id=${encodeURIComponent(recipe.id)}" class="btn">
                     View Recipe
                 </a>
 
-                <button class="btn remove-btn">
+                <button type="button" class="btn remove-btn">
                     Remove from Favorites
                 </button>
             </div>
@@ -61,7 +76,7 @@ function removeFavorite(id) {
     var favorites = getUserFavorites();
 
     favorites = favorites.filter(function (item) {
-        return item !== id;
+        return String(item) !== String(id);
     });
 
     saveUserFavorites(favorites);

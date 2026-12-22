@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ recipe.name }} | Recipe Finder{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/recipe-details.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="recipe-details">
+
+  <span class="hand">Let's get cooking</span>
+  <h1>Recipe Details</h1>
+  <p class="page-description">
+    Discover the ingredients and instructions for your favorite recipes.
+  </p>
+
+  <section class="recipe-section" style="display: block;">
+    <div class="recipe-top">
+      {% if recipe.image_url %}
+        {% if '://' in recipe.image_url %}
+          <img src="{{ recipe.image_url }}" alt="{{ recipe.name }}">
+        {% else %}
+          <img src="{% static recipe.image_url %}" alt="{{ recipe.name }}">
+        {% endif %}
+      {% endif %}
+
+      <div class="recipe-info">
+        <h2>{{ recipe.name }}</h2>
+        <p class="recipe-description">{{ recipe.course }}{% if recipe.cuisine %} &bull; {{ recipe.cuisine }}{% endif %}{% if recipe.difficulty %} &bull; {{ recipe.difficulty }}{% endif %}</p>
+
+        <div class="recipe-time">
+          <span>Preparation Time: {{ recipe.prep_time }} minutes</span>
+          <span>Cooking Time: {{ recipe.cook_time }} minutes</span>
+          <span>Total Time: {{ recipe.total_time }} minutes</span>
+          <span>Servings: {{ recipe.servings }}</span>
+        </div>
+
+        <form method="post" action="{% url 'recipes:details' recipe.pk %}">
+          {% csrf_token %}
+          <button type="submit" id="favoriteButton" class="btn" style="margin-top: 16px;">
+            {% if is_favorite %}Remove from Favorites{% else %}Add to Favorites{% endif %}
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="recipe-body">
+      <div class="ingredients">
+        <h3>Ingredients</h3>
+        <ul>
+          {% for ingredient in recipe.ingredients.all %}
+            <li>{{ ingredient.quantity }} {{ ingredient.name }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="instructions">
+        <h3>Description &amp; Instructions</h3>
+        {% if description_lines|length > 1 %}
+          <ol>
+            {% for line in description_lines %}
+              <li>{{ line }}</li>
+            {% endfor %}
+          </ol>
+        {% else %}
+          <p>{{ recipe.description }}</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <a href="{% url 'recipes:browse' %}" class="btn back-btn">Back to Recipes</a>
+    <a href="{% url 'recipes:favorites' %}" class="btn back-btn">View Favorites</a>
+  </section>
+
+</main>
+{% endblock %}

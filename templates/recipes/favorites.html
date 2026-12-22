@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Favorites | Recipe Finder{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/favorites.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="favorites-page">
+
+  <span class="hand">Saved for later</span>
+  <h1>My Favorite Recipes</h1>
+  <p class="favorites-description">
+    All your favorite recipes in one place!
+  </p>
+
+  {% if favorites %}
+    <div class="favorites-list" id="favoritesList">
+      {% for fav in favorites %}
+        <div class="favorite-card">
+          {% if fav.recipe.image_url %}
+            {% if '://' in fav.recipe.image_url %}
+              <img src="{{ fav.recipe.image_url }}" alt="{{ fav.recipe.name }}">
+            {% else %}
+              <img src="{% static fav.recipe.image_url %}" alt="{{ fav.recipe.name }}">
+            {% endif %}
+          {% endif %}
+
+          <div class="favorite-info">
+            <h2>{{ fav.recipe.name }}</h2>
+            <p>{{ fav.recipe.description|truncatechars:140 }}</p>
+
+            <a href="{% url 'recipes:details' fav.recipe.pk %}" class="btn">
+              View Recipe
+            </a>
+
+            <form method="post" action="{% url 'recipes:remove_favorite' fav.recipe.pk %}" class="inline-action-form">
+              {% csrf_token %}
+              <button type="submit" class="btn remove-btn">
+                Remove from Favorites
+              </button>
+            </form>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p id="emptyMessage" class="favorites-description">You haven't added any favorite recipes yet.</p>
+    <a href="{% url 'recipes:browse' %}" class="btn">Browse Recipes</a>
+  {% endif %}
+
+</main>
+{% endblock %}

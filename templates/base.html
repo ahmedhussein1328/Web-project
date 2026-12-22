@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Recipe Finder{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  {% block extra_css %}{% endblock %}
+  <link rel="stylesheet" href="{% static 'css/django-addons.css' %}">
+</head>
+<body>
+
+  {% include '_navbar.html' %}
+
+  {% if messages %}
+    <div class="messages-container" aria-live="polite">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'success' }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% block content %}{% endblock %}
+
+  <footer class="footer">
+    <p>{% block footer_text %}&copy; 2026 Recipe Finder | IS231 Web Technology{% endblock %}</p>
+  </footer>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

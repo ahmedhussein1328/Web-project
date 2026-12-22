@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home | Recipe Finder{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+<main>
+  <section class="hero container">
+    <div class="hero-content">
+      <span class="hand">Good food, good mood</span>
+      <h1>
+        Discover Your
+        <span>Favorite</span>
+        Recipes
+      </h1>
+      <p class="description">
+        Find delicious recipes, explore new flavors,
+        and make every meal special.
+        Your next favorite dish is just one click away!
+      </p>
+
+      <div class="hero-buttons">
+        {% if user.is_authenticated and user.role == 'admin' %}
+          <a href="{% url 'recipes:admin_list' %}" class="btn">Manage Recipes &rarr;</a>
+        {% else %}
+          <a href="{% url 'recipes:browse' %}" class="btn">Explore Recipes &rarr;</a>
+        {% endif %}
+
+        {% if not user.is_authenticated %}
+          <a href="{% url 'accounts:signup' %}" class="btn btn-secondary">Join Us</a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img
+        src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=85"
+        alt="Healthy delicious food"
+      >
+      <div class="image-label">
+        &#10084;&#65039; Made with Love
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CATEGORIES ================= -->
+  <section class="categories">
+    <div class="container">
+      <div class="section-title">
+        <span class="hand">Explore our menu</span>
+        <h2>What Are You Craving?</h2>
+        <p>
+          Choose your favorite category and discover
+          something delicious.
+        </p>
+      </div>
+
+      <div class="category-container">
+        <a href="{% url 'recipes:browse' %}?course=Appetizer" class="category-card appetizer">
+          <span class="category-icon">🥗</span>
+          <h3>Appetizers</h3>
+          <p>Start your meal perfectly</p>
+        </a>
+
+        <a href="{% url 'recipes:browse' %}?course=Main+Course" class="category-card main-course">
+          <span class="category-icon">🍝</span>
+          <h3>Main Courses</h3>
+          <p>Delicious meals for everyone</p>
+        </a>
+
+        <a href="{% url 'recipes:browse' %}?course=Dessert" class="category-card dessert">
+          <span class="category-icon">🍰</span>
+          <h3>Desserts</h3>
+          <p>Sweet moments and happiness</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CALL TO ACTION ================= -->
+  {% if not user.is_authenticated %}
+  <section class="cta container">
+    <div class="cta-content">
+      <h2>Ready to Start Cooking?</h2>
+      <p>
+        Join our community and save your favorite recipes.
+        Discover new dishes and enjoy cooking every day!
+      </p>
+      <a href="{% url 'accounts:signup' %}" class="btn">Create Account &rarr;</a>
+    </div>
+  </section>
+  {% endif %}
+</main>
+{% endblock %}

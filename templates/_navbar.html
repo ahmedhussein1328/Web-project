@@ -1,0 +1,39 @@
+<header>
+  <nav class="navbar">
+    {% if user.is_authenticated and user.role == 'admin' %}
+      <a href="{% url 'recipes:admin_list' %}" class="logo">Recipe Finder <span class="admin-badge">ADMIN</span></a>
+    {% else %}
+      <a href="{% url 'recipes:home' %}" class="logo">Recipe Finder</a>
+    {% endif %}
+
+    <ul class="nav-links" id="nav-links">
+      {% with current=request.resolver_match.url_name %}
+        {% if not user.is_authenticated %}
+          <li><a href="{% url 'recipes:home' %}" class="{% if current == 'home' %}active{% endif %}" {% if current == 'home' %}aria-current="page"{% endif %}>Home</a></li>
+          <li><a href="{% url 'accounts:login' %}" class="{% if current == 'login' %}active{% endif %}" {% if current == 'login' %}aria-current="page"{% endif %}>Login</a></li>
+          <li><a href="{% url 'accounts:signup' %}" class="{% if current == 'signup' %}active{% endif %}" {% if current == 'signup' %}aria-current="page"{% endif %}>Sign Up</a></li>
+        {% elif user.role == 'admin' %}
+          <li><a href="{% url 'recipes:home' %}" class="{% if current == 'home' %}active{% endif %}" {% if current == 'home' %}aria-current="page"{% endif %}>Home</a></li>
+          <li><a href="{% url 'recipes:admin_list' %}" class="{% if current == 'admin_list' %}active{% endif %}" {% if current == 'admin_list' %}aria-current="page"{% endif %}>Dashboard</a></li>
+          <li><a href="{% url 'recipes:recipe_create' %}" class="{% if current == 'recipe_create' %}active{% endif %}" {% if current == 'recipe_create' %}aria-current="page"{% endif %}>Add Recipe</a></li>
+          <li>
+            <form method="post" action="{% url 'accounts:logout' %}" class="nav-logout-form">
+              {% csrf_token %}
+              <button type="submit" class="nav-logout-btn">Logout ({{ user.username }})</button>
+            </form>
+          </li>
+        {% else %}
+          <li><a href="{% url 'recipes:home' %}" class="{% if current == 'home' %}active{% endif %}" {% if current == 'home' %}aria-current="page"{% endif %}>Home</a></li>
+          <li><a href="{% url 'recipes:browse' %}" class="{% if current == 'browse' %}active{% endif %}" {% if current == 'browse' %}aria-current="page"{% endif %}>Recipes</a></li>
+          <li><a href="{% url 'recipes:favorites' %}" class="{% if current == 'favorites' %}active{% endif %}" {% if current == 'favorites' %}aria-current="page"{% endif %}>Favorites</a></li>
+          <li>
+            <form method="post" action="{% url 'accounts:logout' %}" class="nav-logout-form">
+              {% csrf_token %}
+              <button type="submit" class="nav-logout-btn">Logout ({{ user.username }})</button>
+            </form>
+          </li>
+        {% endif %}
+      {% endwith %}
+    </ul>
+  </nav>
+</header>

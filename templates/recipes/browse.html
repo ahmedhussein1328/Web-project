@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Recipes | Recipe Finder{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/recipes.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="browse-page">
+
+  <section class="browse-heading">
+    <span class="hand">What are we cooking?</span>
+    <h1>Browse Recipes</h1>
+    <p class="browse-subtitle">Search by recipe name or ingredient, or filter by course.</p>
+  </section>
+
+  <section class="filter-bar" aria-label="Search and filter recipes">
+    <form id="filter-form" action="{% url 'recipes:browse' %}" method="get">
+
+      <div class="form-group">
+        <label for="search-name">Recipe name</label>
+        <input type="text" id="search-name" name="name" value="{{ name_query }}" placeholder="e.g. pasta">
+      </div>
+
+      <div class="form-group">
+        <label for="search-ingredient">Ingredient</label>
+        <input type="text" id="search-ingredient" name="ingredient" value="{{ ingredient_query }}" placeholder="e.g. garlic">
+      </div>
+
+      <div class="form-group">
+        <label for="filter-course">Course</label>
+        <select id="filter-course" name="course">
+          <option value="">All courses</option>
+          {% for value, label in course_choices %}
+            <option value="{{ value }}" {% if course_query == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="filter-actions">
+        <button type="submit" class="btn">Search</button>
+        <a href="{% url 'recipes:browse' %}" class="btn btn-secondary" id="reset-btn">Clear</a>
+      </div>
+
+    </form>
+  </section>
+
+  <p class="results-count" id="results-count" aria-live="polite">
+    {% if result_count == 0 %}
+      No recipes match your search
+    {% elif result_count == 1 %}
+      Showing 1 recipe
+    {% else %}
+      Showing {{ result_count }} recipes
+    {% endif %}
+  </p>
+
+  {% if recipes %}
+    <section class="recipe-grid" id="recipe-grid" aria-label="Recipe results">
+      {% for recipe in recipes %}
+        <article class="recipe-card">
+          {% if recipe.image_url %}
+            {% if '://' in recipe.image_url %}
+              <img src="{{ recipe.image_url }}" alt="{{ recipe.name }}">
+            {% else %}
+              <img src="{% static recipe.image_url %}" alt="{{ recipe.name }}">
+            {% endif %}
+          {% endif %}
+          <div class="recipe-card-body">
+            <span class="course-tag">{{ recipe.course }}</span>
+            <h2>{{ recipe.name }}</h2>
+            <p>{{ recipe.description|truncatechars:120 }}</p>
+            <a href="{% url 'recipes:details' recipe.pk %}" class="btn">View Recipe</a>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+  {% else %}
+    <section class="empty-state" id="empty-state">
+      <span class="hand">Nothing here yet</span>
+      <h2>No recipes found</h2>
+      <p>We couldn't find a recipe that matches your search. Check the spelling, try a different ingredient, or clear the filters.</p>
+      <a href="{% url 'recipes:browse' %}" class="btn" id="empty-reset">Clear filters</a>
+    </section>
+  {% endif %}
+
+</main>
+{% endblock %}

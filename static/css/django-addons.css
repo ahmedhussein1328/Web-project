@@ -1,0 +1,112 @@
+/* Minimal Django integration styles matching Recipe Finder tokens */
+.nav-logout-form {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-logout-btn {
+  display: block;
+  padding: 6px 14px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nav-logout-btn:hover {
+  color: var(--orange);
+}
+
+.messages-container {
+  max-width: 1100px;
+  margin: 16px auto 0;
+  padding: 0 20px;
+}
+
+.alert {
+  padding: 12px 16px;
+  border: 2px solid var(--olive);
+  margin-bottom: 12px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  background: var(--white);
+}
+
+.alert-success {
+  background: var(--sage);
+  color: var(--olive);
+}
+
+.alert-error,
+.alert-danger {
+  background: #fde8e6;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.field-error,
+.errorlist {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  color: var(--danger);
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.form-errors-box {
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border: 2px solid var(--danger);
+  background: #fde8e6;
+  color: var(--danger);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.ingredient-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 2px solid var(--olive);
+  background: var(--white);
+}
+
+.ingredient-row .form-group {
+  margin-bottom: 0;
+}
+
+.remove-ingredient-btn {
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  background: var(--white);
+  color: var(--danger);
+  border: 2px solid var(--danger);
+  box-shadow: 3px 3px 0 var(--danger);
+}
+
+.remove-ingredient-btn:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--danger);
+}
+
+.add-ingredient-btn {
+  margin-bottom: 20px;
+}
+
+.inline-action-form {
+  display: inline;
+}
+
+@media (max-width: 640px) {
+  .ingredient-row {
+    grid-template-columns: 1fr;
+  }
+}

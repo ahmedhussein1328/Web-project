@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sign Up | Recipe Finder{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/signup.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="auth-wrapper">
+  <section class="auth-card">
+    <span class="hand">Join the kitchen</span>
+    <h1>Create Account</h1>
+    <p class="auth-subtitle">Discover recipes and save your favorites.</p>
+    <p class="required-note">Fields marked with <span class="req-mark">*</span> are required.</p>
+
+    {% if form.non_field_errors %}
+      <div class="form-errors-box">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <form id="signupForm" action="{% url 'accounts:signup' %}" method="post"
+          data-check-username-url="{% url 'accounts:check_username' %}"
+          data-check-email-url="{% url 'accounts:check_email' %}">
+      {% csrf_token %}
+
+      <div class="form-group">
+        <label for="username" class="required">Username</label>
+        {{ form.username }}
+        <p class="form-hint">3–20 characters: letters, numbers, and underscores only.</p>
+        {% if form.username.errors %}
+          <ul class="field-error">{% for error in form.username.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="email" class="required">Email</label>
+        {{ form.email }}
+        {% if form.email.errors %}
+          <ul class="field-error">{% for error in form.email.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="required">Password</label>
+        {{ form.password1 }}
+        <p class="form-hint">At least 8 characters with uppercase, lowercase, and a digit.</p>
+        {% if form.password1.errors %}
+          <ul class="field-error">{% for error in form.password1.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="confirm-password" class="required">Confirm Password</label>
+        {{ form.password2 }}
+        {% if form.password2.errors %}
+          <ul class="field-error">{% for error in form.password2.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="role" class="required">Account Type</label>
+        {{ form.role }}
+        {% if form.role.errors %}
+          <ul class="field-error">{% for error in form.role.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <div class="checkbox-group">
+        {{ form.terms }}
+        <label for="terms">I agree to the terms and conditions</label>
+      </div>
+      {% if form.terms.errors %}
+        <ul class="field-error" style="margin-bottom: 12px;">{% for error in form.terms.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+      {% endif %}
+
+      <p id="signupMessage" class="form-hint" aria-live="polite"></p>
+      <button type="submit" class="btn btn-block">Create Account</button>
+    </form>
+
+    <p class="auth-footer-text">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
+  </section>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/auth-validation.js' %}"></script>
+{% endblock %}

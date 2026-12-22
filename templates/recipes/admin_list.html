@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard | Recipe Finder{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'css/admin-recipes.css' %}">
+{% endblock %}
+
+{% block footer_text %}&copy; 2026 Recipe Finder Admin Panel | IS231 Web Technology{% endblock %}
+
+{% block content %}
+<main class="admin-main">
+
+  <section class="admin-heading">
+    <div>
+      <p class="hand">A little kitchen management</p>
+      <h1>Recipe Dashboard</h1>
+      <p class="admin-subtitle">Keep your recipes fresh, organized, and easy to find.</p>
+    </div>
+
+    <a class="btn add-btn" href="{% url 'recipes:recipe_create' %}">
+      <span>&#65291;</span> Add New Recipe
+    </a>
+  </section>
+
+  <section class="stats-grid">
+
+    <article class="stat-card">
+      <span class="stat-icon">&#9636;</span>
+      <div>
+        <p class="stat-label">Total Recipes</p>
+        <p class="stat-number" id="statTotal">{{ total_recipes }}</p>
+      </div>
+    </article>
+
+    <article class="stat-card stat-salmon">
+      <span class="stat-icon">&#9825;</span>
+      <div>
+        <p class="stat-label">Courses</p>
+        <p class="stat-number" id="statCategories">{{ categories_count }}</p>
+      </div>
+    </article>
+
+    <article class="stat-card stat-sage">
+      <span class="stat-icon">&#10003;</span>
+      <div>
+        <p class="stat-label">Total Ingredients</p>
+        <p class="stat-number" id="statPublished">{{ total_ingredients }}</p>
+      </div>
+    </article>
+
+  </section>
+
+  <section class="recipes-panel">
+
+    <div class="panel-top">
+      <div>
+        <p class="hand">What's cooking?</p>
+        <h2>All Recipes</h2>
+      </div>
+
+      <p class="table-note">Shared administrator catalogue</p>
+    </div>
+
+    <div class="table-wrap">
+
+      <table class="recipe-table">
+        <thead>
+          <tr>
+            <th>Recipe Name</th>
+            <th>Course</th>
+            <th>Cuisine</th>
+            <th>Difficulty</th>
+            <th>Created By</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody id="recipeBody">
+          {% for recipe in recipes %}
+            <tr>
+              <td>{{ recipe.name }}</td>
+              <td>{{ recipe.course }}</td>
+              <td>{{ recipe.cuisine|default:"Other" }}</td>
+              <td><span class="difficulty {{ recipe.difficulty|lower }}">{{ recipe.difficulty }}</span></td>
+              <td>{{ recipe.created_by.username }}</td>
+              <td class="actions">
+                <a class="action-link edit" href="{% url 'recipes:recipe_edit' recipe.pk %}">Edit</a>
+                <form method="post" action="{% url 'recipes:recipe_delete' recipe.pk %}" class="inline-action-form delete-recipe-form" data-recipe-name="{{ recipe.name }}">
+                  {% csrf_token %}
+                  <button type="submit" class="action-link delete" style="background:none; border:none; cursor:pointer; font:inherit;">Delete</button>
+                </form>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="6" style="text-align:center; padding:30px;">
+                No recipes yet. Click "Add New Recipe" to create one.
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+    </div>
+
+    <div class="panel-footer">
+      <span>Showing <strong id="shownCount">{{ total_recipes }}</strong> recipe{{ total_recipes|pluralize }}</span>
+      <span>Recipe Finder Admin</span>
+    </div>
+
+  </section>
+
+</main>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/admin-dashboard.js' %}"></script>
+{% endblock %}

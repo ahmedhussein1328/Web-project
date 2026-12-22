@@ -1,0 +1,198 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{% if is_edit %}Edit Recipe{% else %}Add Recipe{% endif %} | Recipe Finder{% endblock %}
+
+{% block extra_css %}
+  {% if is_edit %}
+    <link rel="stylesheet" href="{% static 'css/edit-recipe.css' %}">
+  {% else %}
+    <link rel="stylesheet" href="{% static 'css/recipe-form.css' %}">
+  {% endif %}
+{% endblock %}
+
+{% block footer_text %}&copy; 2026 Recipe Finder Admin Panel | IS231 Web Technology{% endblock %}
+
+{% block content %}
+<main class="auth-wrapper">
+  <section class="auth-card auth-card-wide">
+    {% if is_edit %}
+      <span class="hand">Make it even better</span>
+      <h1>Edit Recipe</h1>
+      <p class="auth-subtitle">Update the details of "{{ recipe.name }}".</p>
+    {% else %}
+      <span class="hand">Got a tasty idea?</span>
+      <h1>Add New Recipe</h1>
+      <p class="auth-subtitle">Share a recipe with the community.</p>
+    {% endif %}
+    <p class="required-note">Fields marked with * are required.</p>
+
+    {% if is_edit and all_recipes %}
+      <div class="form-group">
+        <label for="recipe-select">Switch Recipe to Edit</label>
+        <select id="recipe-select" data-edit-url-template="{% url 'recipes:recipe_edit' 0 %}">
+          {% for r in all_recipes %}
+            <option value="{{ r.pk }}" {% if r.pk == recipe.pk %}selected{% endif %}>{{ r.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    {% endif %}
+
+    {% if form.non_field_errors or formset.non_form_errors %}
+      <div class="form-errors-box" role="alert">
+        {{ form.non_field_errors }}
+        {{ formset.non_form_errors }}
+      </div>
+    {% endif %}
+
+    <form id="recipeForm"
+          action="{% if is_edit %}{% url 'recipes:recipe_edit' recipe.pk %}{% else %}{% url 'recipes:recipe_create' %}{% endif %}"
+          method="post"
+          data-check-name-url="{% url 'recipes:check_recipe_name' %}"
+          data-exclude-id="{% if is_edit %}{{ recipe.pk }}{% endif %}">
+      {% csrf_token %}
+
+      <h2>Basic Information</h2>
+
+      <div class="form-group">
+        <label for="name" class="required">Recipe Name</label>
+        {{ form.name }}
+        <p class="form-hint">3–60 characters, must be unique.</p>
+        {% if form.name.errors %}
+          <ul class="field-error">{% for error in form.name.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="course" class="required">Course</label>
+        {{ form.course }}
+        {% if form.course.errors %}
+          <ul class="field-error">{% for error in form.course.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="cuisine">Cuisine</label>
+        {{ form.cuisine }}
+        {% if form.cuisine.errors %}
+          <ul class="field-error">{% for error in form.cuisine.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="description" class="required">Description &amp; Instructions</label>
+        {{ form.description }}
+        <p class="form-hint">Minimum 20 characters.</p>
+        {% if form.description.errors %}
+          <ul class="field-error">{% for error in form.description.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="image">Recipe Image URL</label>
+        {{ form.image_url }}
+        <p class="form-hint">Enter a direct image URL or static image path (e.g. images/pasta.jpg).</p>
+        {% if form.image_url.errors %}
+          <ul class="field-error">{% for error in form.image_url.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <h2>Time and Difficulty</h2>
+
+      <div class="form-group">
+        <label for="prep-time" class="required">Preparation Time (minutes)</label>
+        {{ form.prep_time }}
+        {% if form.prep_time.errors %}
+          <ul class="field-error">{% for error in form.prep_time.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="cook-time" class="required">Cooking Time (minutes)</label>
+        {{ form.cook_time }}
+        {% if form.cook_time.errors %}
+          <ul class="field-error">{% for error in form.cook_time.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="servings" class="required">Servings</label>
+        {{ form.servings }}
+        {% if form.servings.errors %}
+          <ul class="field-error">{% for error in form.servings.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <div class="form-group">
+        <label for="difficulty" class="required">Difficulty</label>
+        {{ form.difficulty }}
+        {% if form.difficulty.errors %}
+          <ul class="field-error">{% for error in form.difficulty.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+        {% endif %}
+      </div>
+
+      <h2>Ingredients</h2>
+      {{ formset.management_form }}
+
+      <div id="ingredientsContainer">
+        {% for ing_form in formset %}
+          <div class="ingredient-row">
+            {{ ing_form.id }}
+            <div class="form-group">
+              <label for="{{ ing_form.name.id_for_label }}" class="required">Ingredient Name</label>
+              {{ ing_form.name }}
+              {% if ing_form.name.errors %}
+                <ul class="field-error">{% for error in ing_form.name.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              <label for="{{ ing_form.quantity.id_for_label }}" class="required">Quantity</label>
+              {{ ing_form.quantity }}
+              {% if ing_form.quantity.errors %}
+                <ul class="field-error">{% for error in ing_form.quantity.errors %}<li>{{ error }}</li>{% endfor %}</ul>
+              {% endif %}
+            </div>
+            <div class="form-group">
+              {% if formset.can_delete %}
+                <span hidden>{{ ing_form.DELETE }}</span>
+              {% endif %}
+              <button type="button" class="btn remove-ingredient-btn">Remove</button>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <template id="emptyIngredientTemplate">
+        <div class="ingredient-row">
+          {{ formset.empty_form.id }}
+          <div class="form-group">
+            <label for="{{ formset.empty_form.name.id_for_label }}" class="required">Ingredient Name</label>
+            {{ formset.empty_form.name }}
+          </div>
+          <div class="form-group">
+            <label for="{{ formset.empty_form.quantity.id_for_label }}" class="required">Quantity</label>
+            {{ formset.empty_form.quantity }}
+          </div>
+          <div class="form-group">
+            {% if formset.can_delete %}
+              <span hidden>{{ formset.empty_form.DELETE }}</span>
+            {% endif %}
+            <button type="button" class="btn remove-ingredient-btn">Remove</button>
+          </div>
+        </div>
+      </template>
+
+      <button type="button" id="addIngredientBtn" class="btn btn-secondary add-ingredient-btn">+ Add Ingredient</button>
+
+      <button type="submit" class="btn btn-block">
+        {% if is_edit %}Update Recipe{% else %}Save Recipe{% endif %}
+      </button>
+      <a href="{% url 'recipes:admin_list' %}" class="btn btn-secondary btn-block cancel-btn">Cancel</a>
+    </form>
+  </section>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/recipe-form-validation.js' %}"></script>
+{% endblock %}
